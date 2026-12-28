@@ -1,3 +1,4 @@
 # Unity: no convertir finales de linea. Evita que git reescriba
 # los .unity, .prefab y .meta y Unity los marque como modificados.
 * -text
+/RehabVR-ejercicios.apk filter=lfs diff=lfs merge=lfs -text
