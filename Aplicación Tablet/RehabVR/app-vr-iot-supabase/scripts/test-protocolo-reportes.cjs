@@ -1,0 +1,40 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),ts=require('typescript');
+const root=path.join(__dirname,'../src/app'),cache=new Map();
+let platform='android',saveResult={cancelled:false},saved;
+const native={save:async value=>{saved=value;return saveResult;}};
+function load(file){file=path.resolve(root,file);if(cache.has(file))return cache.get(file);const exports={};cache.set(file,exports);
+ const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,experimentalDecorators:true}}).outputText;
+ new Function('require','exports',code)(name=>{
+  if(name==='@angular/core')return {Component:()=>t=>t,Injectable:()=>t=>t,Input:()=>()=>{},Output:()=>()=>{},EventEmitter:class{emit(){}}};
+  if(name==='@capacitor/core')return{Capacitor:{getPlatform:()=>platform},registerPlugin:()=>native};
+  if(name==='jspdf')return require('jspdf');
+  if(name.startsWith('.'))return load(path.relative(root,path.resolve(path.dirname(file),name+'.ts')));
+  return{};
+ },exports);return exports;
+}
+const row=(id,value,second,validated=true)=>({id,sesionId:'session-a',ejercicioId:'exercise-a',sensorId:'sensor-a',valor:value,unidad:'cm',enRango:true,capturaValidada:validated,registradaEn:new Date(Date.UTC(2026,9,23,12,0,second)).toISOString()});
+(async()=>{
+ const {resumirDistancia}=load('shared/lecturas-distancia/distancia.ts');
+ let summary=resumirDistancia([row(1,20,0),row(2,500,1,false),row(3,21,2),row(4,30,3,null)],'sensor-a');
+ assert.equal(summary.maximo,30);assert.equal(summary.descartadas,1);assert.equal(summary.puntos.length,3);
+ const {ProgresoPacientePage}=load('pages/progreso-paciente/progreso-paciente.page.ts');const progreso=new ProgresoPacientePage({});
+ progreso.asignaciones=[{sesionesAsignadas:2,sesionesCompletadas:1},{sesionesAsignadas:3,sesionesCompletadas:1}];
+ assert.equal(progreso.sesionesPlanificadas,5);assert.equal(progreso.sesionesCompletadas,2);assert.equal(progreso.progresoPlan,40);
+ progreso.asignaciones.push({sesionesAsignadas:0,sesionesCompletadas:1,metaDefinida:false});assert.equal(progreso.sinMeta,true);
+ const {ReportesPage}=load('pages/reportes/reportes.page.ts');
+ let resolveOld;const viejo=new Promise(resolve=>resolveOld=resolve);
+ const service={obtenerSesionesParaLecturas:id=>id==='old'?viejo:Promise.resolve([{id:'session-new',ejercicioId:'new-ex',ejercicio:'Nuevo',iniciadaEn:new Date().toISOString(),estado:'completada'}]),obtenerAsignacionesPaciente:async()=>[]};
+ const report=new ReportesPage(service,{},{});report.pacienteSeleccionado='old';const pending=report.actualizarReporte();
+ report.pacienteSeleccionado='new';await report.actualizarReporte();resolveOld([{id:'old-session',iniciadaEn:new Date().toISOString()}]);await pending;
+ assert.equal(report.sesionId,'session-new');assert.equal(report.sesiones.length,1);
+ report.recibirDatos({lecturas:[row(1,2,0)],sensorId:'sensor-a',nombre:'Otro paciente'});assert.equal(report.datosGrafico,undefined);
+ const {ReportePdfService}=load('services/reporte-pdf.ts');const pdf=new ReportePdfService();
+ const lecturas=Array.from({length:65},(_,i)=>row(i+1,20+Math.sin(i/5)*2,i));lecturas.push(row(70,999,70,false));
+ const datos={paciente:'Paciente de prueba — datos ficticios',ejercicio:'Protracción y Retracción Escapular',sesion:{id:'session-a',ejercicio:'Escapular',ejercicioId:'exercise-a',estado:'completada',iniciadaEn:'2026-10-23T12:00:00Z'},sensor:'Distancia escapular',sensorId:'sensor-a',lecturas,periodo:'Últimos 30 días',completadas:2,asignadas:5,tendencia:[]};
+ const documento=pdf.crearDocumento(datos);assert.ok(documento.getNumberOfPages()>1);
+ const out=path.resolve(process.env.REHABVR_TEST_OUTPUT || path.join(__dirname,'../.test-output'));fs.mkdirSync(out,{recursive:true});const output=path.join(out,'muestra-reporte.pdf');fs.writeFileSync(output,Buffer.from(documento.output('arraybuffer')));
+ assert.equal(await pdf.generarReporte(datos),'guardado');assert.ok(saved.base64.startsWith('JVBER'));assert.ok(saved.fileName.endsWith('.pdf'));
+ saveResult={cancelled:true};assert.equal(await pdf.generarReporte(datos),'cancelado');
+ native.save=async()=>{throw new Error('disk full');};await assert.rejects(()=>pdf.generarReporte(datos),/disk full/);
+ console.log('PASS: gráficos excluyen no confirmadas, 2+3=5, metas desconocidas, respuesta atrasada de otro paciente, PDF real multipágina, guardado/cancelación/error Android.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

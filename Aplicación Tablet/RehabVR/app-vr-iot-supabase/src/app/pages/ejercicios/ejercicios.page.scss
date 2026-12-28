@@ -1,0 +1,383 @@
+/* ==================================
+   EJERCICIO DESACTIVADO
+   ================================== */
+
+.exercise-card.disabled {
+  opacity: 0.5;
+  filter: grayscale(45%);
+  background: #eeeeef54;
+  border: 1px solid #d9dee386;
+}
+
+/* Mantiene visible la tarjeta al pasar el mouse */
+.exercise-card.disabled:hover {
+  opacity: 0.65;
+}
+
+/* Código del ejercicio desactivado */
+.exercise-card.disabled .exercise-icon {
+  background: var(--rehab-border-e2e2e5);
+  color: var(--rehab-muted-8592a3);
+}
+
+/* Textos del ejercicio desactivado */
+.exercise-card.disabled h3,
+.exercise-card.disabled p,
+.exercise-card.disabled strong,
+.exercise-card.disabled span {
+  color: var(--rehab-muted-8592a3);
+}
+
+/* Etiqueta DESACTIVADO */
+.disabled-badge {
+  margin-left: auto;
+  padding: 7px 10px;
+
+  border-radius: 10px;
+
+  background: #940202;
+  color: #ff0202;
+
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Botón Activar */
+.activate-button {
+  padding: 10px 16px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--rehab-success-soft-aef3b9);
+  color: var(--rehab-success-016809);
+
+  font-weight: 800;
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.activate-button:hover {
+  box-shadow: 0 6px 14px rgba(5, 219, 34, 0.2);
+}
+
+.activate-button:active {
+  transform: scale(0.97);
+}
+
+/* ==================================
+   FONDO GENERAL DE LA VISTA
+   ================================== */
+.exercises-page {
+  --background: var(--rehab-background-f5f5f9);
+}
+
+/* Contenedor con espacio inferior para no tapar
+   las tarjetas con el panel de navegación fijo */
+.exercises-container {
+  max-width: var(--rehab-page-width);
+  margin: 0 auto;
+  padding:
+    calc(28px + var(--rehab-content-inset-top, 0px))
+    20px
+    calc(118px + var(--rehab-content-inset-bottom, 0px));
+}
+
+/* ==================================
+   CABECERA PRINCIPAL DE EJERCICIOS
+   ================================== */
+.exercises-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  margin-bottom: 18px;
+  padding: 22px;
+
+  background: var(--rehab-surface);
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(67, 89, 113, 0.1);
+}
+
+/* Permite que el bloque de título use el espacio disponible */
+.exercises-toolbar > div {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Texto pequeño superior: Biblioteca clínica */
+.eyebrow {
+  color: var(--rehab-accent-696cff);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Título principal */
+.exercises-toolbar h1 {
+  margin: 6px 0 4px;
+  color: var(--rehab-text-566a7f);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+/* Descripción bajo el título */
+.exercises-toolbar p {
+  margin: 0;
+  color: var(--rehab-muted-8592a3);
+  font-size: 14px;
+}
+
+/* ==================================
+   BOTONES
+   ================================== */
+.primary-button,
+.outline-button,
+.danger-button {
+  border: none;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.primary-button:active,
+.outline-button:active,
+.danger-button:active {
+  transform: scale(0.97);
+}
+
+/* Botón principal: Crear ejercicio */
+.primary-button {
+  flex-shrink: 0;
+  padding: 14px 18px;
+
+  background: #696cff;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(105, 108, 255, 0.2);
+  white-space: nowrap;
+}
+
+.primary-button:hover {
+  background: #5f61e6;
+  box-shadow: 0 10px 22px rgba(105, 108, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Botón para editar */
+.outline-button {
+  padding: 10px 14px;
+  background: var(--rehab-primary-soft-f0f0ff);
+  color: var(--rehab-accent-696cff);
+}
+
+/* Botón para eliminar */
+.danger-button {
+  padding: 10px 14px;
+  background: var(--rehab-danger-soft-ffe0db);
+  color: #ff3e1d;
+}
+
+/* ==================================
+   BUSCADOR
+   ================================== */
+.search-card {
+  margin-bottom: 18px;
+  padding: 16px;
+
+  background: var(--rehab-surface);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(67, 89, 113, 0.1);
+}
+
+.search-card input {
+  width: 100%;
+  border: none;
+  outline: none;
+
+  color: var(--rehab-text-566a7f);
+  background: transparent;
+  font-size: 15px;
+}
+
+/* ==================================
+   GRILLA DE EJERCICIOS
+   ================================== */
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Tarjeta individual de ejercicio */
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: 22px;
+  background: var(--rehab-surface);
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(67, 89, 113, 0.1);
+}
+
+/* Cabecera de cada tarjeta */
+.exercise-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+/* Código visual del ejercicio: 01, 02, 03 */
+.exercise-icon {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 14px;
+  background: var(--rehab-primary-soft-e7e7ff);
+  color: var(--rehab-accent-696cff);
+  font-weight: 800;
+}
+
+.exercise-header h3 {
+  margin: 0;
+  color: var(--rehab-text-566a7f);
+  font-size: 20px;
+}
+
+.exercise-header p {
+  margin: 4px 0 0;
+  color: var(--rehab-muted-8592a3);
+  font-size: 13px;
+}
+
+/* ==================================
+   SERIES, REPETICIONES Y DURACIÓN
+   ================================== */
+.exercise-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.exercise-info div {
+  padding: 12px;
+  background: var(--rehab-surface-soft-f8f8fb);
+  border-radius: 14px;
+}
+
+.exercise-info span {
+  display: block;
+  color: var(--rehab-muted-8592a3);
+  font-size: 12px;
+}
+
+.exercise-info strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--rehab-text-566a7f);
+  font-size: 18px;
+}
+
+/* ==================================
+   DESCRIPCIÓN E INDICACIONES
+   ================================== */
+.exercise-description {
+  margin-bottom: 14px;
+}
+
+.exercise-description strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--rehab-text-566a7f);
+  font-size: 14px;
+}
+
+.exercise-description p {
+  margin: 0;
+  color: var(--rehab-muted-697a8d);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==================================
+   BOTONES INFERIORES DE LA TARJETA
+   ================================== */
+.exercise-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* ==================================
+   RESPONSIVE PARA TABLET
+   ================================== */
+@media (max-width: 950px) {
+  .exercise-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==================================
+   RESPONSIVE PARA CELULAR
+   ================================== */
+@media (max-width: 600px) {
+  .exercises-container {
+    padding:
+      calc(20px + var(--rehab-content-inset-top, 0px))
+      16px
+      calc(118px + var(--rehab-content-inset-bottom, 0px));
+  }
+
+  .exercises-toolbar {
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .exercises-toolbar h1 {
+    font-size: 24px;
+  }
+
+  .exercises-toolbar p {
+    font-size: 12px;
+  }
+
+  .primary-button {
+    width: auto;
+    margin-left: auto;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+
+  .exercise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-info {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-actions {
+    justify-content: stretch;
+  }
+
+  .outline-button,
+  .danger-button {
+    flex: 1;
+  }
+}

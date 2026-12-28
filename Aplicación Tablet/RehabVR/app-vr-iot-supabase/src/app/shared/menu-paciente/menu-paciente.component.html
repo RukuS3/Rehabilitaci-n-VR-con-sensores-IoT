@@ -1,0 +1,73 @@
+<ion-menu
+  menuId="patient-menu"
+  contentId="patient-main-content"
+  side="start"
+  type="overlay"
+  swipeGesture="false"
+  class="patient-side-menu"
+>
+  <ion-content>
+    <div class="menu-container">
+
+      <section class="menu-profile">
+        <div class="menu-avatar">{{ iniciales }}</div>
+
+        <div>
+          <span>Paciente</span>
+          <h2>{{ paciente?.nombre || 'Paciente' }}</h2>
+          <p>{{ paciente?.diagnostico || 'Rehabilitación SRD' }}</p>
+        </div>
+      </section>
+
+      <div class="menu-divider"></div>
+
+      <nav class="menu-navigation">
+
+        <ion-menu-toggle autoHide="true">
+          <a
+            class="menu-item"
+            routerLink="/mi-perfil-paciente"
+            routerLinkActive="active"
+          >
+            <ion-icon name="person-outline"></ion-icon>
+            <span>Mi cuenta</span>
+          </a>
+        </ion-menu-toggle>
+
+        <button class="menu-item" type="button" disabled>
+          <ion-icon name="notifications-outline"></ion-icon>
+          <span>Notificaciones</span>
+          <small>Próximamente</small>
+        </button>
+
+        <button class="menu-item" type="button" disabled>
+          <ion-icon name="settings-outline"></ion-icon>
+          <span>Configuración</span>
+          <small>Próximamente</small>
+        </button>
+
+        <button class="menu-item" type="button" disabled>
+          <ion-icon name="help-circle-outline"></ion-icon>
+          <span>Ayuda y soporte</span>
+          <small>Próximamente</small>
+        </button>
+
+        <button class="menu-item" type="button" disabled>
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          <span>Privacidad y términos</span>
+          <small>Próximamente</small>
+        </button>
+
+      </nav>
+
+      <div class="menu-footer">
+        @if (errorCierre) { <p class="logout-error" role="alert">{{ errorCierre }}</p> }
+          <button class="logout-button" type="button" [disabled]="cerrandoSesion" (click)="cerrarSesion()">
+            <ion-icon name="log-out-outline"></ion-icon>
+            <span>{{ cerrandoSesion ? 'Cerrando sesión…' : 'Cerrar sesión' }}</span>
+          </button>
+      </div>
+
+    </div>
+  </ion-content>
+</ion-menu>

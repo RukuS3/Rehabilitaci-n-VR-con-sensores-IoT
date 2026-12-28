@@ -1,0 +1,442 @@
+.my-profile-page {
+  --background: var(--rehab-background-f5f5f9);
+}
+
+.my-profile-container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding:
+    calc(28px + var(--rehab-content-inset-top, 0px))
+    20px
+    calc(118px + var(--rehab-content-inset-bottom, 0px));
+}
+
+/* Cabecera */
+.my-profile-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  margin-bottom: 18px;
+  padding: 22px;
+
+  background: var(--rehab-surface);
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(67, 89, 113, 0.1);
+}
+
+.eyebrow {
+  color: var(--rehab-accent-696cff);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.my-profile-toolbar h1 {
+  margin: 6px 0 4px;
+  color: var(--rehab-text-566a7f);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.my-profile-toolbar p {
+  margin: 0;
+  color: var(--rehab-muted-8592a3);
+  font-size: 14px;
+}
+
+.account-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 9px 12px;
+
+  color: #71dd37;
+  background: var(--rehab-success-soft-e8fadf);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #71dd37;
+}
+
+/* Perfil principal */
+.profile-hero-card {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 18px;
+
+  margin-bottom: 18px;
+  padding: 25px;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #696cff, #8587ff);
+  border-radius: 22px;
+  box-shadow: 0 10px 24px rgba(105, 108, 255, 0.24);
+}
+
+.profile-avatar {
+  width: 68px;
+  height: 68px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--rehab-accent-696cff);
+  background: var(--rehab-surface);
+  border-radius: 20px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.profile-identity > span {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.profile-identity h2 {
+  margin: 5px 0;
+  color: #ffffff;
+  font-size: 24px;
+}
+
+.profile-identity p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 14px;
+}
+
+.profile-progress {
+  min-width: 86px;
+  text-align: center;
+}
+
+.profile-progress strong {
+  display: block;
+  font-size: 27px;
+}
+
+.profile-progress span {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+}
+
+/* Datos personales y plan */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+
+  margin-bottom: 18px;
+}
+
+.profile-card,
+.clinical-summary-card,
+.settings-card,
+.profile-actions-card {
+  background: var(--rehab-surface);
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(67, 89, 113, 0.1);
+}
+
+.profile-card,
+.settings-card {
+  padding: 22px;
+}
+
+.card-header {
+  margin-bottom: 17px;
+}
+
+.card-header h2 {
+  margin: 5px 0;
+  color: var(--rehab-text-566a7f);
+  font-size: 20px;
+}
+
+.card-header p {
+  margin: 0;
+  color: var(--rehab-muted-8592a3);
+  font-size: 13px;
+}
+
+.details-list {
+  display: grid;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  padding: 14px 0;
+  border-top: 1px solid var(--rehab-border-eceef1);
+}
+
+.detail-row span {
+  color: var(--rehab-muted-8592a3);
+  font-size: 13px;
+}
+
+.detail-row strong {
+  color: var(--rehab-text-566a7f);
+  font-size: 13px;
+  text-align: right;
+}
+
+/* Resumen clínico */
+.clinical-summary-card {
+  margin-bottom: 18px;
+  padding: 24px;
+}
+
+.clinical-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+
+  margin-bottom: 18px;
+}
+
+.clinical-summary-header h2 {
+  margin: 5px 0;
+  color: var(--rehab-text-566a7f);
+  font-size: 20px;
+}
+
+.clinical-summary-header p {
+  margin: 0;
+  color: var(--rehab-muted-8592a3);
+  font-size: 13px;
+}
+
+.summary-button {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+
+  color: var(--rehab-accent-696cff);
+  background: var(--rehab-primary-soft-f0f0ff);
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.clinical-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.clinical-metrics div {
+  padding: 17px;
+  background: var(--rehab-surface-soft-f8f8fb);
+  border-radius: 16px;
+}
+
+.clinical-metrics span,
+.clinical-metrics small {
+  display: block;
+  color: var(--rehab-muted-8592a3);
+  font-size: 12px;
+}
+
+.clinical-metrics strong {
+  display: block;
+  margin: 7px 0 4px;
+  color: var(--rehab-text-566a7f);
+  font-size: 24px;
+}
+
+/* Preferencias */
+.settings-card {
+  margin-bottom: 18px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+
+  padding: 16px 0;
+  border-top: 1px solid var(--rehab-border-eceef1);
+}
+
+.setting-row strong {
+  color: var(--rehab-text-566a7f);
+  font-size: 14px;
+}
+
+.setting-row p {
+  margin: 5px 0 0;
+  color: var(--rehab-muted-8592a3);
+  font-size: 12px;
+}
+
+.toggle {
+  position: relative;
+  width: 46px;
+  min-width: 46px;
+  height: 26px;
+}
+
+.toggle input {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+
+  cursor: pointer;
+  background: var(--rehab-border-d9dee3);
+  border-radius: 999px;
+  transition: 0.2s ease;
+}
+
+.toggle-slider::before {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+
+  width: 18px;
+  height: 18px;
+
+  content: '';
+  background: var(--rehab-surface);
+  border-radius: 50%;
+  transition: 0.2s ease;
+}
+
+.toggle input:checked + .toggle-slider {
+  background: #696cff;
+}
+
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+/* Acciones */
+.profile-actions-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+
+  padding: 22px;
+}
+
+.profile-actions-card h2 {
+  margin: 0;
+  color: var(--rehab-text-566a7f);
+  font-size: 20px;
+}
+
+.profile-actions-card p {
+  margin: 5px 0 0;
+  color: var(--rehab-muted-8592a3);
+  font-size: 13px;
+}
+
+.profile-actions {
+  display: flex;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.primary-button,
+.secondary-button {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 16px;
+
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-button {
+  color: #ffffff;
+  background: #696cff;
+  box-shadow: 0 8px 18px rgba(105, 108, 255, 0.2);
+}
+
+.secondary-button {
+  color: var(--rehab-accent-696cff);
+  background: var(--rehab-primary-soft-f0f0ff);
+}
+
+/* Responsive */
+@media (max-width: 780px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clinical-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .my-profile-container {
+    padding:
+      calc(20px + var(--rehab-content-inset-top, 0px))
+      16px
+      calc(118px + var(--rehab-content-inset-bottom, 0px));
+  }
+
+  .my-profile-toolbar,
+  .profile-actions-card,
+  .clinical-summary-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .my-profile-toolbar h1 {
+    font-size: 24px;
+  }
+
+  .account-status,
+  .summary-button,
+  .profile-actions,
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .profile-hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-progress {
+    text-align: left;
+  }
+
+  .detail-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .detail-row strong {
+    text-align: left;
+  }
+}

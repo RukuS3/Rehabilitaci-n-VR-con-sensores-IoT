@@ -1,0 +1,54 @@
+<ion-content class="auth-page">
+  <div class="background-shape shape-one"></div>
+  <div class="background-shape shape-two"></div>
+
+  <main class="auth-card">
+    <div class="brand">
+      <div class="brand-icon">VR</div>
+      <h1>RehabVR</h1>
+    </div>
+
+    <h2>Acceso médico</h2>
+    <p>Ingresa con tu correo profesional para revisar pacientes y reportes.</p>
+
+    <form (ngSubmit)="iniciarSesion()">
+      <ion-item lines="none" class="input-box">
+        <ion-input
+          type="email"
+          label="Correo electrónico"
+          labelPlacement="floating"
+          name="correo"
+          [(ngModel)]="correo"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-box">
+        <ion-input
+          [type]="mostrarPassword ? 'text' : 'password'"
+          autocomplete="current-password"
+          label="Contraseña"
+          labelPlacement="floating"
+          name="password"
+          [(ngModel)]="password"
+        ></ion-input>
+        <ion-button slot="end" fill="clear" type="button" class="password-toggle"
+          [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          [attr.aria-pressed]="mostrarPassword" (click)="mostrarPassword = !mostrarPassword">
+          <ion-icon slot="icon-only" [name]="mostrarPassword ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      @if (mensajeError) {
+        <div class="form-message error">{{ mensajeError }}</div>
+      }
+
+      <ion-button expand="block" type="submit" [disabled]="ingresando">
+        {{ ingresando ? 'Ingresando...' : 'Iniciar sesión' }}
+      </ion-button>
+    </form>
+
+    <ion-button fill="clear" routerLink="/">
+      Volver al inicio
+    </ion-button>
+  </main>
+</ion-content>

@@ -1,0 +1,114 @@
+/* ==============================
+   CONTENEDOR GENERAL FIJO
+   ============================== */
+:host {
+  display: block;
+}
+
+.bottom-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+
+  min-height: 76px;
+  padding: 8px 10px calc(8px + var(--rehab-content-inset-bottom, 0px));
+
+  background: var(--rehab-surface);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 28px rgba(67, 89, 113, 0.12);
+}
+
+/* ==============================
+   BOTONES NORMALES
+   ============================== */
+.nav-item {
+  min-width: 0;
+  height: 56px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  color: var(--rehab-muted-8592a3);
+  text-decoration: none;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.nav-item:active {
+  transform: scale(0.95);
+}
+
+.nav-item ion-icon {
+  font-size: 23px;
+}
+
+.nav-label {
+  max-width: 100%;
+  overflow: hidden;
+
+  color: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-item.active {
+  color: var(--rehab-accent-696cff);
+}
+
+/* ==============================
+   BOTÓN CENTRAL DE INICIO
+   ============================== */
+.nav-home {
+  height: 86px;
+  margin-top: -29px;
+  justify-content: flex-start;
+  color: var(--rehab-accent-696cff);
+}
+
+.home-orb {
+  width: 58px;
+  height: 58px;
+
+  display: grid;
+  place-items: center;
+
+  background: #696cff;
+  border: 4px solid var(--rehab-background-f5f5f9);
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(105, 108, 255, 0.3);
+
+  color: #ffffff;
+}
+
+.home-orb ion-icon {
+  font-size: 26px;
+}
+
+.nav-home .nav-label {
+  margin-top: 5px;
+}
+
+/* ==============================
+   AJUSTES PARA PANTALLAS PEQUEÑAS
+   ============================== */
+@media (max-width: 380px) {
+  .nav-label {
+    font-size: 10px;
+  }
+
+  .home-orb {
+    width: 54px;
+    height: 54px;
+  }
+}

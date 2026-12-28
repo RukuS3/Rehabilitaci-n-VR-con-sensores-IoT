@@ -1,0 +1,117 @@
+<ion-content class="profile-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+  @else if (errorCarga) { <div class="data-load-error" role="alert"><p>{{ errorCarga }}</p><button type="button" (click)="recargar()">Reintentar</button></div> }
+  @else {
+
+  <div class="profile-container">
+
+    <header class="profile-toolbar">
+      <div>
+        <span class="eyebrow">Cuenta profesional</span>
+        <h1>{{ perfil?.role === 'admin' ? 'Perfil de administrador' : 'Perfil Médico' }}</h1>
+        <p>Información profesional y resumen de actividad.</p>
+      </div>
+
+      <div class="profile-status">
+        <span class="status-dot"></span>
+        Activo
+      </div>
+    </header>
+
+    <app-apariencia></app-apariencia>
+
+    <section class="profile-card">
+      <div class="profile-avatar">
+        @if (fotoUrl) {
+          <img [src]="fotoUrl" alt="Foto de perfil" (error)="fotoUrl = undefined" />
+        } @else {
+          {{ iniciales }}
+        }
+      </div>
+      @if (perfil?.role === 'kinesiologo') {
+        <p class="photo-help">Tu foto de perfil la gestiona el administrador.</p>
+      }
+      <h2>{{ perfil?.fullName || 'Profesional SRD' }}</h2>
+      <p class="specialty">{{ rolTexto }}</p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span>Correo</span>
+          <strong>{{ perfil?.email || 'Sin correo' }}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Pacientes</span>
+          <strong>{{ pacientes }}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Sesiones</span>
+          <strong>{{ sesiones }}</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Estado</span>
+          <strong>{{ perfil?.active ? 'Activo' : 'Inactivo' }}</strong>
+        </div>
+      </div>
+    </section>
+
+    @if (perfil?.role === 'admin') {
+      <section class="profile-card">
+        <h2>Fotos de kinesiólogos</h2>
+        <p>Selecciona al profesional al que deseas agregar o cambiar la foto.</p>
+        <label for="kinesiologo-foto">Kinesiólogo</label>
+        <select id="kinesiologo-foto" [(ngModel)]="kinesiologoFotoId"
+          [disabled]="subiendoFoto || cargandoFotoKinesiologo" (ngModelChange)="seleccionarKinesiologo()">
+          <option value="">Seleccionar kinesiólogo</option>
+          @for (kine of kinesiologos; track kine.id) { <option [value]="kine.id">{{ kine.fullName }}</option> }
+        </select>
+        @if (kinesiologoSeleccionado) {
+          <p>{{ kinesiologoSeleccionado.fullName }}</p>
+          @if (fotoKinesiologoUrl) {
+            <div class="profile-avatar"><img [src]="fotoKinesiologoUrl" alt="Foto del kinesiólogo seleccionado" (error)="fotoKinesiologoUrl = undefined" /></div>
+          }
+          <input #fotoInput type="file" accept="image/jpeg,image/png,image/webp" hidden [disabled]="subiendoFoto" (change)="cambiarFoto($event)" />
+          <button class="photo-button" type="button" [disabled]="subiendoFoto || !fotosHabilitadas || cargandoFotoKinesiologo" (click)="fotoInput.click()">
+            {{ subiendoFoto ? 'Guardando…' : 'Agregar o cambiar foto' }}
+          </button>
+          <p class="photo-help">JPG, PNG o WebP · Máximo 5 MB</p>
+        }
+        @if (!fotosHabilitadas) { <p>Las fotos todavía no están habilitadas en esta base de datos.</p> }
+        @if (mensajeFoto) { <p role="status">{{ mensajeFoto }}</p> }
+        @if (errorFoto) { <p class="photo-error" role="alert">{{ errorFoto }}</p> }
+      </section>
+    }
+
+    <section class="activity-card">
+      <div class="activity-header">
+        <div>
+          <h3>Resumen profesional</h3>
+          <p>Actividad registrada durante este mes.</p>
+        </div>
+      </div>
+
+      <div class="activity-grid">
+        <div>
+          <span>Pacientes con alerta</span>
+          <strong>{{ alertas }}</strong>
+        </div>
+
+        <div>
+          <span>Ejercicios del catálogo</span>
+          <strong>{{ ejercicios }}</strong>
+        </div>
+
+        <div>
+          <span>Sesiones revisadas</span>
+          <strong>{{ sesiones }}</strong>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  }
+</ion-content>
+
+<app-nav-medico></app-nav-medico>

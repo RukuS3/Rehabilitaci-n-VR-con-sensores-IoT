@@ -1,0 +1,16 @@
+Validación v17, 27-11-2026
+
+SQL20: probado en PGlite/PostgreSQL con esquema y RPC reales, datos ficticios.
+Incluye creación/repetición, sensor único, rangos NULL, RLS, ejercicio/sesión,
+registro de lecturas, copia separada, límites posteriores, preservación del
+historial, ejercicio 1 y bloqueo de sensores en el ejercicio 3 solo VR.
+No se aplicó a Supabase remoto.
+
+Node: prueba nueva test-sin-rango.cjs verifica NULL en catálogo y lecturas,
+escritura manual sin convertir a cero, estadística de distancia y ausencia de
+falsa alerta por rango. Conserva false y true cuando sí fueron evaluados.
+Las cinco regresiones anteriores y el PDF combinado también se verificaron.
+Python no cambió respecto a v16, cuya suite de 69 pruebas estaba aprobada.
+
+Los resultados finales de navegador, Android y firma figuran en
+VERIFICACION_ENTREGA.txt. No equivalen a prueba con Raspberry/Quest/tablet.

@@ -1,0 +1,812 @@
+:host {
+  display: block;
+}
+
+/* ==================================
+   PÁGINA
+   ================================== */
+
+.vr-page {
+  --background: var(--rehab-background-f5f5f9);
+}
+
+.vr-container {
+  width: min(100%, 1150px);
+  margin: 0 auto;
+  padding: 32px 28px 48px;
+}
+
+/* ==================================
+   HEADER
+   ================================== */
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 5px 0 8px;
+  color: var(--rehab-text-566a7f);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.page-header p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--rehab-muted-8592a3);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--rehab-accent-696cff);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.back-button {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  border: 1px solid var(--rehab-border-e2e5ec);
+  border-radius: 14px;
+
+  background: var(--rehab-surface);
+  color: var(--rehab-text-566a7f);
+
+  font-size: 23px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 14px rgba(67, 89, 113, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.back-button:hover {
+  color: var(--rehab-accent-696cff);
+  border-color: rgba(105, 108, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(67, 89, 113, 0.12);
+  transform: translateY(-1px);
+}
+
+.back-button:active {
+  transform: scale(0.96);
+}
+
+/* ==================================
+   TARJETA DEL EJERCICIO
+   ================================== */
+
+.exercise-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 20px 22px;
+  margin-bottom: 22px;
+
+  border: 1px solid var(--rehab-border-eceef3);
+  border-radius: 18px;
+
+  background: var(--rehab-surface);
+
+  box-shadow:
+    0 2px 6px rgba(67, 89, 113, 0.05),
+    0 8px 24px rgba(67, 89, 113, 0.05);
+}
+
+.exercise-code {
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 16px;
+
+  background: rgba(105, 108, 255, 0.12);
+  color: var(--rehab-accent-696cff);
+
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.exercise-data {
+  min-width: 0;
+}
+
+.exercise-data .subtitle {
+  display: block;
+  margin-bottom: 4px;
+
+  color: var(--rehab-muted-8592a3);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.exercise-data h2 {
+  margin: 0 0 4px;
+
+  color: var(--rehab-text-566a7f);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.exercise-data p {
+  margin: 0;
+
+  color: var(--rehab-muted-8592a3);
+  font-size: 14px;
+}
+
+/* ==================================
+   TARJETA DE ESTADO
+   ================================== */
+
+.status-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 34px;
+
+  border: 1px solid var(--rehab-border-eceef3);
+  border-radius: 22px;
+
+  background: var(--rehab-surface);
+
+  box-shadow:
+    0 2px 6px rgba(67, 89, 113, 0.05),
+    0 10px 30px rgba(67, 89, 113, 0.06);
+
+  text-align: center;
+}
+
+.status-card h2 {
+  margin: 18px 0 10px;
+
+  color: var(--rehab-text-566a7f);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.status-card p {
+  max-width: 600px;
+  margin: 7px auto;
+
+  color: var(--rehab-muted-8592a3);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.session-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.cancel-session-button {
+  min-height: 44px;
+  padding: 11px 20px;
+
+  border: 1px solid rgba(255, 62, 29, 0.25);
+  border-radius: 12px;
+
+  background: rgba(255, 62, 29, 0.08);
+  color: #ff3e1d;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cancel-session-button:hover:not(:disabled) {
+  background: rgba(255, 62, 29, 0.14);
+}
+
+.cancel-session-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cancel-session-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .cancel-session-button {
+    width: 100%;
+  }
+}
+
+/* ==================================
+   INDICADORES DE ESTADO
+   ================================== */
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.status-indicator::before {
+  content: '';
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.status-indicator.waiting {
+  background: rgba(3, 195, 236, 0.12);
+  color: #03c3ec;
+}
+
+.status-indicator.active {
+  background: rgba(105, 108, 255, 0.12);
+  color: var(--rehab-accent-696cff);
+}
+
+.status-indicator.completed {
+  background: rgba(113, 221, 55, 0.14);
+  color: #5ab828;
+}
+
+.status-indicator.cancelled {
+  background: rgba(255, 62, 29, 0.1);
+  color: #ff3e1d;
+}
+
+/* ==================================
+   ESTADO ESPERANDO VR
+   ================================== */
+
+.waiting-card {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(3, 195, 236, 0.09),
+      transparent 34%
+    ),
+    var(--rehab-surface);
+}
+
+.waiting-animation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+
+  min-height: 34px;
+  margin: 22px 0;
+}
+
+.waiting-animation span {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: #03c3ec;
+
+  animation: vrWaiting 1.2s infinite ease-in-out;
+}
+
+.waiting-animation span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.waiting-animation span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes vrWaiting {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==================================
+   SESIÓN EN PROGRESO
+   ================================== */
+
+.active-card {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(105, 108, 255, 0.11),
+      transparent 38%
+    ),
+    var(--rehab-surface);
+}
+
+.active-card::before {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: linear-gradient(
+    90deg,
+    #696cff,
+    #03c3ec
+  );
+}
+
+.timer {
+  margin: 24px auto 20px;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: clamp(46px, 8vw, 72px);
+  font-weight: 900;
+  line-height: 1;
+
+  letter-spacing: 0.04em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.live-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+
+  max-width: 650px;
+  margin: 28px auto 0;
+}
+
+.live-info div {
+  padding: 17px;
+
+  border: 1px solid var(--rehab-border-eceef3);
+  border-radius: 15px;
+
+  background: var(--rehab-surface-soft-f8f8fb);
+
+  text-align: left;
+}
+
+.live-info span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--rehab-muted-8592a3);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.live-info strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: var(--rehab-text-566a7f);
+  font-size: 15px;
+  font-weight: 800;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==================================
+   SESIÓN COMPLETADA
+   ================================== */
+
+.completed-card {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(113, 221, 55, 0.1),
+      transparent 38%
+    ),
+    var(--rehab-surface);
+}
+
+.completed-card::before {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: #71dd37;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    5,
+    minmax(0, 1fr)
+  );
+  gap: 14px;
+
+  margin-top: 28px;
+}
+
+.result-item {
+  min-height: 105px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px 12px;
+
+  border: 1px solid var(--rehab-border-eceef3);
+  border-radius: 16px;
+
+  background: var(--rehab-surface-soft-f8f8fb);
+}
+
+.result-item span {
+  margin-bottom: 8px;
+
+  color: var(--rehab-muted-8592a3);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.result-item strong {
+  color: var(--rehab-text-566a7f);
+
+  font-size: 18px;
+  font-weight: 900;
+
+  line-height: 1.25;
+}
+
+.observation {
+  max-width: 720px;
+
+  margin: 24px auto 0;
+  padding: 18px 20px;
+
+  border: 1px solid rgba(105, 108, 255, 0.15);
+  border-radius: 16px;
+
+  background: rgba(105, 108, 255, 0.05);
+
+  text-align: left;
+}
+
+.observation strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--rehab-accent-696cff);
+  font-size: 13px;
+}
+
+.observation p {
+  margin: 0;
+
+  color: var(--rehab-muted-697a8d);
+  font-size: 14px;
+}
+
+/* ==================================
+   CANCELADA
+   ================================== */
+
+.cancelled-card {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 62, 29, 0.08),
+      transparent 38%
+    ),
+    var(--rehab-surface);
+}
+
+/* ==================================
+   ERROR
+   ================================== */
+
+.error-card {
+  border-color: rgba(255, 62, 29, 0.15);
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 62, 29, 0.08),
+      transparent 40%
+    ),
+    var(--rehab-surface);
+}
+
+.message {
+  padding: 13px 16px;
+  margin-bottom: 18px;
+
+  border-radius: 13px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.message.error {
+  border: 1px solid rgba(255, 62, 29, 0.15);
+
+  background: rgba(255, 62, 29, 0.08);
+  color: #d83218;
+}
+
+/* ==================================
+   BOTONES
+   ================================== */
+
+.primary-button,
+.secondary-button,
+.refresh-button {
+  min-height: 44px;
+
+  padding: 11px 19px;
+  margin-top: 24px;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.primary-button {
+  border: none;
+
+  background: #696cff;
+  color: #ffffff;
+
+  box-shadow: 0 6px 16px rgba(105, 108, 255, 0.22);
+}
+
+.primary-button:hover {
+  background: #5f61e6;
+
+  box-shadow: 0 8px 20px rgba(105, 108, 255, 0.28);
+}
+
+.refresh-button {
+  border: 1px solid rgba(3, 195, 236, 0.28);
+
+  background: rgba(3, 195, 236, 0.09);
+  color: #03a8cc;
+}
+
+.refresh-button:hover {
+  background: rgba(3, 195, 236, 0.16);
+}
+
+.secondary-button {
+  border: 1px solid var(--rehab-border-e2e5ec);
+
+  background: var(--rehab-surface);
+  color: var(--rehab-text-566a7f);
+}
+
+.secondary-button:hover {
+  background: var(--rehab-background-f5f5f9);
+}
+
+.primary-button:active,
+.secondary-button:active,
+.refresh-button:active {
+  transform: scale(0.97);
+}
+
+/* ==================================
+   TABLET
+   ================================== */
+
+@media (max-width: 900px) {
+  .vr-container {
+    padding:
+      26px 20px
+      40px;
+  }
+
+  .results-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .result-item:first-child {
+    grid-column:
+      span 2;
+  }
+}
+
+/* ==================================
+   MÓVIL
+   ================================== */
+
+@media (max-width: 600px) {
+  .vr-container {
+    padding:
+      20px 14px
+      32px;
+  }
+
+  .page-header {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .page-header p {
+    font-size: 13px;
+  }
+
+  .back-button {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+  }
+
+  .exercise-card {
+    padding: 16px;
+    gap: 13px;
+
+    border-radius: 16px;
+  }
+
+  .exercise-code {
+    width: 50px;
+    height: 50px;
+
+    border-radius: 14px;
+
+    font-size: 15px;
+  }
+
+  .exercise-data h2 {
+    font-size: 17px;
+  }
+
+  .exercise-data p {
+    font-size: 13px;
+  }
+
+  .status-card {
+    padding: 26px 18px;
+
+    border-radius: 18px;
+  }
+
+  .status-card h2 {
+    font-size: 20px;
+  }
+
+  .status-card p {
+    font-size: 14px;
+  }
+
+  .timer {
+    margin:
+      22px auto
+      18px;
+
+    font-size: 50px;
+  }
+
+  .live-info {
+    grid-template-columns: 1fr;
+  }
+
+  .results-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+    gap: 10px;
+  }
+
+  .result-item:first-child {
+    grid-column:
+      span 2;
+  }
+
+  .result-item {
+    min-height: 95px;
+    padding: 14px 8px;
+  }
+
+  .result-item strong {
+    font-size: 16px;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .refresh-button {
+    width: 100%;
+  }
+}
+
+/* ==================================
+   PANTALLAS MUY PEQUEÑAS
+   ================================== */
+
+@media (max-width: 380px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-item:first-child {
+    grid-column: auto;
+  }
+
+  .timer {
+    font-size: 43px;
+  }
+}

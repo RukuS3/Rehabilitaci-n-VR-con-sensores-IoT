@@ -1,0 +1,168 @@
+.auth-page {
+--background: var(--rehab-background-f5f5f9);
+position: relative;
+}
+
+.background-shape {
+position: absolute;
+border-radius: 50%;
+opacity: 0.22;
+filter: blur(2px);
+}
+
+.shape-one {
+width: 260px;
+height: 260px;
+top: -85px;
+right: -75px;
+background: #696cff;
+}
+
+.shape-two {
+width: 220px;
+height: 220px;
+bottom: -70px;
+left: -60px;
+background: #03c3ec;
+}
+
+.auth-card {
+position: relative;
+z-index: 2;
+
+width: calc(100% - 32px);
+max-width: 430px;
+margin: 55px auto;
+padding: 34px 28px;
+
+text-align: center;
+
+background: var(--rehab-surface);
+border-radius: 22px;
+box-shadow: 0 8px 30px rgba(67, 89, 113, 0.12);
+}
+
+.register-card {
+margin: 24px auto 32px;
+}
+
+.brand {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 11px;
+margin-bottom: 22px;
+}
+
+.brand-icon {
+width: 46px;
+height: 46px;
+
+display: grid;
+place-items: center;
+
+color: #ffffff;
+background: #696cff;
+border-radius: 14px;
+font-weight: 800;
+}
+
+h1 {
+margin: 0;
+color: var(--rehab-text-566a7f);
+font-size: 28px;
+font-weight: 800;
+}
+
+h2 {
+margin: 0 0 10px;
+color: var(--rehab-text-566a7f);
+font-size: 24px;
+font-weight: 800;
+}
+
+p {
+margin: 0 0 24px;
+color: var(--rehab-muted-697a8d);
+font-size: 15px;
+line-height: 1.5;
+}
+
+.input-box {
+--background: var(--rehab-surface);
+--border-radius: 12px;
+--padding-start: 14px;
+--inner-padding-end: 14px;
+
+margin-bottom: 15px;
+border: 1px solid var(--rehab-border-d9dee3);
+border-radius: 12px;
+
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-box:focus-within {
+border-color: #696cff;
+box-shadow: 0 0 0 3px rgba(105, 108, 255, 0.12);
+}
+
+ion-input {
+--color: var(--rehab-text-566a7f);
+--placeholder-color: var(--rehab-muted-a1acb8);
+}
+
+ion-button {
+height: 48px;
+margin-top: 8px;
+
+--border-radius: 12px;
+--background: #696cff;
+--background-hover: #5f61e6;
+--color: #ffffff;
+
+font-weight: 700;
+text-transform: none;
+}
+
+ion-button[fill='clear'] {
+--background: transparent;
+--color: var(--rehab-accent-696cff);
+--box-shadow: none;
+}
+
+.register-link {
+margin: 18px 0 4px;
+color: var(--rehab-muted-697a8d);
+font-size: 14px;
+
+a {
+margin-left: 4px;
+color: var(--rehab-accent-696cff);
+font-weight: 700;
+text-decoration: none;
+}
+}
+
+@media (max-width: 520px) {
+.auth-card {
+width: calc(100% - 28px);
+margin: 18px auto 28px;
+padding: 28px 20px;
+}
+
+.brand {
+margin-bottom: 18px;
+}
+
+h1 {
+font-size: 25px;
+}
+
+h2 {
+font-size: 22px;
+}
+
+p {
+font-size: 14px;
+}
+}

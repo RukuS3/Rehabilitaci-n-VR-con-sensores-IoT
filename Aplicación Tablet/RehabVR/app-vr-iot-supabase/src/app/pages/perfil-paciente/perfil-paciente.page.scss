@@ -1,0 +1,1349 @@
+@use '../../shared/styles/actions';
+@use '../../shared/styles/back-button';
+:host {
+  display: block;
+}
+
+/* ==================================
+   PÁGINA
+   ================================== */
+
+.patient-profile-page {
+  --background: var(--rehab-background-f5f5f9);
+}
+
+.profile-container {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: 32px 28px 48px;
+}
+
+/* ==================================
+   HEADER
+   ================================== */
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  margin-bottom: 26px;
+}
+
+.page-header h1 {
+  margin: 5px 0 8px;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.page-header p {
+  max-width: 680px;
+  margin: 0;
+
+  color: var(--rehab-muted-8592a3);
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  display: inline-block;
+
+  color: var(--rehab-accent-696cff);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==================================
+   BOTÓN VOLVER
+   ================================== */
+
+/* ==================================
+   TARJETAS GENERALES
+   ================================== */
+
+.profile-card {
+  margin-bottom: 22px;
+  padding: 24px;
+
+  border: 1px solid var(--rehab-border-eceef3);
+  border-radius: 20px;
+
+  background: var(--rehab-surface);
+
+  box-shadow:
+    0 2px 6px
+    rgba(67, 89, 113, 0.05),
+    0 10px 30px
+    rgba(67, 89, 113, 0.05);
+}
+
+/* ==================================
+   DATOS PRINCIPALES DEL PACIENTE
+   ================================== */
+
+.patient-main-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 26px;
+}
+
+.patient-avatar {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 78px;
+  height: 78px;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #696cff,
+      #8d8fff
+    );
+
+  color: #ffffff;
+
+  font-size: 30px;
+  font-weight: 900;
+
+  box-shadow:
+    0 8px 20px
+    rgba(105, 108, 255, 0.24);
+}
+
+.patient-main-info {
+  min-width: 0;
+}
+
+.patient-label {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--rehab-muted-8592a3);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.patient-main-info h2 {
+  margin: 0 0 7px;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.diagnosis {
+  margin: 0;
+
+  color: var(--rehab-muted-697a8d);
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.diagnosis.empty {
+  color: var(--rehab-muted-a1acb8);
+}
+
+/* ==================================
+   MÉTRICAS
+   ================================== */
+
+.stats-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 16px;
+
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  padding: 22px;
+
+  border: 1px solid var(--rehab-border-eceef3);
+  border-radius: 18px;
+
+  background: var(--rehab-surface);
+
+  box-shadow:
+    0 2px 6px
+    rgba(67, 89, 113, 0.04);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 22px
+    rgba(67, 89, 113, 0.08);
+}
+
+.stat-card span {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: var(--rehab-muted-8592a3);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stat-card strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--rehab-accent-696cff);
+
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.stat-card small {
+  color: var(--rehab-muted-a1acb8);
+
+  font-size: 12px;
+}
+
+/* ==================================
+   ENCABEZADOS DE SECCIÓN
+   ================================== */
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 22px;
+}
+
+.section-header h3 {
+  margin: 4px 0 0;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ==================================
+   DATOS DEL PACIENTE
+   ================================== */
+
+.patient-data-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap: 14px;
+}
+
+.data-item {
+  padding: 17px;
+
+  border: 1px solid var(--rehab-border-eceef3);
+  border-radius: 14px;
+
+  background: var(--rehab-surface-soft-f8f8fb);
+}
+
+.data-item span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--rehab-muted-8592a3);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.data-item strong {
+  display: block;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 14px;
+  font-weight: 800;
+
+  word-break: break-word;
+}
+
+.active-account {
+  color: #5ab828 !important;
+}
+
+/* ==================================
+   INFORMACIÓN CLÍNICA
+   ================================== */
+
+.clinical-block {
+  margin-bottom: 14px;
+  padding: 18px 20px;
+
+  border: 1px solid var(--rehab-border-eceef3);
+  border-radius: 15px;
+
+  background: var(--rehab-surface-soft-f8f8fb);
+}
+
+.clinical-block:last-child {
+  margin-bottom: 0;
+}
+
+.clinical-block span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: var(--rehab-accent-696cff);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clinical-block p {
+  margin: 0;
+
+  color: var(--rehab-muted-697a8d);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==================================
+   EJERCICIOS ASIGNADOS
+   ================================== */
+
+.assigned-exercises-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.assigned-exercise-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 18px 20px;
+
+  border: 1px solid var(--rehab-border-eceef3);
+  border-radius: 16px;
+
+  background: var(--rehab-surface-soft-f8f8fb);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.assigned-exercise-item:hover {
+  border-color:
+    rgba(105, 108, 255, 0.2);
+
+  box-shadow:
+    0 6px 16px
+    rgba(67, 89, 113, 0.06);
+
+  transform: translateY(-1px);
+}
+
+.assigned-exercise-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.assigned-exercise-name {
+  color: var(--rehab-text-566a7f);
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.assigned-exercise-details {
+  color: var(--rehab-muted-8592a3);
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.assigned-exercise-actions {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+/* ==================================
+   BOTÓN ELIMINAR ASIGNACIÓN
+   ================================== */
+
+.delete-assignment-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 92px;
+  min-height: 40px;
+
+  padding: 9px 16px;
+
+  border:
+    1px solid
+    rgba(255, 62, 29, 0.25);
+
+  border-radius: 11px;
+
+  background:
+    rgba(255, 62, 29, 0.08);
+
+  color: #ff3e1d;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.delete-assignment-button:hover {
+  background:
+    rgba(255, 62, 29, 0.14);
+
+  border-color:
+    rgba(255, 62, 29, 0.4);
+
+  box-shadow:
+    0 5px 14px
+    rgba(255, 62, 29, 0.1);
+}
+
+.delete-assignment-button:active {
+  transform: scale(0.96);
+}
+
+.delete-assignment-button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+/* ==================================
+   SESIONES
+   ================================== */
+
+.sessions-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 18px 20px;
+
+  border: 1px solid var(--rehab-border-eceef3);
+  border-radius: 16px;
+
+  background: var(--rehab-surface-soft-f8f8fb);
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.session-item:hover {
+  border-color:
+    rgba(105, 108, 255, 0.2);
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 6px 16px
+    rgba(67, 89, 113, 0.06);
+}
+
+.session-info {
+  min-width: 180px;
+}
+
+.session-info strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.session-info span {
+  color: var(--rehab-muted-8592a3);
+
+  font-size: 12px;
+}
+
+.session-metrics {
+  flex: 1;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 12px;
+}
+
+.session-metrics div {
+  padding: 10px 12px;
+
+  border-radius: 11px;
+
+  background: var(--rehab-surface);
+
+  text-align: center;
+}
+
+.session-metrics span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: var(--rehab-muted-8592a3);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.session-metrics strong {
+  color: var(--rehab-text-566a7f);
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* ==================================
+   ESTADO VACÍO
+   ================================== */
+
+.empty-state {
+  padding: 32px 20px;
+
+  border: 1px dashed var(--rehab-border-d9dee3);
+  border-radius: 15px;
+
+  background: var(--rehab-surface-soft-fafafd);
+
+  text-align: center;
+}
+
+.empty-state strong {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 15px;
+}
+
+.empty-state p {
+  margin: 0;
+
+  color: var(--rehab-muted-8592a3);
+
+  font-size: 13px;
+}
+
+/* ==================================
+   CARGANDO / SKELETON
+   ================================== */
+
+.loading-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+
+  min-height: 130px;
+}
+
+.loading-avatar {
+  flex: 0 0 auto;
+
+  width: 78px;
+  height: 78px;
+
+  border-radius: 20px;
+
+  background: var(--rehab-border-e8e9ef);
+
+  animation:
+    skeletonPulse
+    1.2s
+    ease-in-out
+    infinite;
+}
+
+.loading-info {
+  flex: 1;
+}
+
+.skeleton {
+  border-radius: 7px;
+
+  background: var(--rehab-border-e8e9ef);
+
+  animation:
+    skeletonPulse
+    1.2s
+    ease-in-out
+    infinite;
+}
+
+.skeleton-name {
+  width: 230px;
+  max-width: 70%;
+  height: 25px;
+
+  margin-bottom: 12px;
+}
+
+.skeleton-text {
+  width: 360px;
+  max-width: 90%;
+  height: 15px;
+
+  margin-bottom: 9px;
+}
+
+.skeleton-small {
+  width: 170px;
+  max-width: 50%;
+  height: 13px;
+}
+
+@keyframes skeletonPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==================================
+   ERROR DE CARGA
+   ================================== */
+
+.error-card {
+  padding: 38px 24px;
+
+  text-align: center;
+}
+
+.error-card h2 {
+  margin: 0 0 8px;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.error-card p {
+  max-width: 500px;
+
+  margin: 0 auto;
+
+  color: var(--rehab-muted-8592a3);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==================================
+   BOTÓN SECUNDARIO
+   ================================== */
+
+.secondary-button {
+  min-height: 44px;
+
+  padding: 10px 18px;
+  margin-top: 20px;
+
+  border: 1px solid var(--rehab-border-d9dee3);
+  border-radius: 12px;
+
+  background: var(--rehab-surface);
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.secondary-button:hover {
+  background: var(--rehab-background-f5f5f9);
+}
+
+.secondary-button:active {
+  transform: scale(0.97);
+}
+
+/* ==================================
+   MODAL ELIMINAR EJERCICIO
+   ================================== */
+
+.exercise-delete-modal {
+  --width: 430px;
+  --max-width: calc(100% - 32px);
+
+  --height: auto;
+
+  --border-radius: 22px;
+
+  --background: var(--rehab-surface);
+
+  --box-shadow:
+    0 24px 70px
+    rgba(67, 89, 113, 0.24);
+
+  --backdrop-opacity: 0.45;
+}
+
+/* Fondo oscuro */
+
+.exercise-delete-modal::part(backdrop) {
+  background:
+    rgba(34, 48, 62, 0.55);
+
+  backdrop-filter: blur(3px);
+}
+
+/* Tarjeta del modal */
+
+.exercise-delete-modal::part(content) {
+  border:
+    1px solid var(--rehab-border-eceef3);
+
+  border-radius: 22px;
+
+  background: var(--rehab-surface);
+
+  overflow: hidden;
+
+  box-shadow:
+    0 24px 70px
+    rgba(67, 89, 113, 0.24);
+}
+
+/* ==================================
+   CONTENIDO DEL MODAL
+   ================================== */
+
+.delete-modal-content {
+  width: 100%;
+
+  padding:
+    30px
+    30px
+    26px;
+
+  background: var(--rehab-surface);
+
+  text-align: center;
+}
+
+/* ==================================
+   ICONO DE ADVERTENCIA
+   ================================== */
+
+.delete-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  margin:
+    0 auto
+    18px;
+
+  border:
+    1px solid
+    rgba(255, 62, 29, 0.15);
+
+  border-radius: 18px;
+
+  background:
+    rgba(255, 62, 29, 0.09);
+
+  color: #ff3e1d;
+
+  font-size: 29px;
+  font-weight: 900;
+
+  box-shadow:
+    0 7px 18px
+    rgba(255, 62, 29, 0.08);
+}
+
+/* ==================================
+   TÍTULO MODAL
+   ================================== */
+
+.delete-modal-content h2 {
+  margin:
+    0
+    0
+    11px;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* ==================================
+   MENSAJE MODAL
+   ================================== */
+
+.delete-modal-message {
+  max-width: 340px;
+
+  margin:
+    0 auto
+    18px;
+
+  color: var(--rehab-muted-697a8d);
+
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.delete-modal-message strong {
+  color: var(--rehab-text-566a7f);
+
+  font-weight: 800;
+}
+
+/* ==================================
+   INFORMACIÓN MODAL
+   ================================== */
+.delete-exercise-name {
+  display: block;
+
+  width: 100%;
+
+  margin: 8px 0;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 15px;
+  font-weight: 800;
+
+  text-align: center;
+
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.delete-modal-info {
+  margin-bottom: 22px;
+
+  padding:
+    11px
+    14px;
+
+  border:
+    1px solid
+    rgba(105, 108, 255, 0.12);
+
+  border-radius: 11px;
+
+  background:
+    rgba(105, 108, 255, 0.06);
+
+  color: var(--rehab-accent-696cff);
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ==================================
+   ERROR DEL MODAL
+   ================================== */
+
+.delete-modal-error {
+  margin-bottom: 18px;
+
+  padding:
+    11px
+    14px;
+
+  border:
+    1px solid
+    rgba(255, 62, 29, 0.2);
+
+  border-radius: 11px;
+
+  background:
+    rgba(255, 62, 29, 0.07);
+
+  color: #ff3e1d;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ==================================
+   ACCIONES DEL MODAL
+   ================================== */
+
+.delete-modal-actions {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap: 12px;
+}
+
+/* ==================================
+   BOTÓN CANCELAR
+   ================================== */
+
+.delete-modal-cancel {
+  min-height: 46px;
+
+  padding:
+    10px
+    18px;
+
+  border:
+    1px solid var(--rehab-border-d9dee3);
+
+  border-radius: 12px;
+
+  background: var(--rehab-surface);
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.delete-modal-cancel:hover:not(:disabled) {
+  background: var(--rehab-background-f5f5f9);
+
+  border-color: var(--rehab-border-cfd4da);
+
+  box-shadow:
+    0 4px 12px
+    rgba(67, 89, 113, 0.06);
+}
+
+.delete-modal-cancel:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ==================================
+   BOTÓN CONFIRMAR ELIMINAR
+   ================================== */
+
+.delete-modal-confirm {
+  min-height: 46px;
+
+  padding:
+    10px
+    18px;
+
+  border:
+    1px solid #ff3e1d;
+
+  border-radius: 12px;
+
+  background: #ff3e1d;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 16px
+    rgba(255, 62, 29, 0.18);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.delete-modal-confirm:hover:not(:disabled) {
+  border-color: #e6381c;
+
+  background: #e6381c;
+
+  box-shadow:
+    0 8px 20px
+    rgba(255, 62, 29, 0.24);
+}
+
+.delete-modal-confirm:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ==================================
+   BOTONES DESHABILITADOS MODAL
+   ================================== */
+
+.delete-modal-cancel:disabled,
+.delete-modal-confirm:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+/* ==================================
+   TABLET
+   ================================== */
+
+@media (max-width: 950px) {
+
+  .profile-container {
+    padding:
+      26px
+      20px
+      40px;
+  }
+
+  .stats-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .patient-data-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  .session-item {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .session-metrics {
+    width: 100%;
+  }
+}
+
+/* ==================================
+   MÓVIL
+   ================================== */
+
+@media (max-width: 600px) {
+
+  .profile-container {
+    padding:
+      20px
+      14px
+      32px;
+  }
+
+  .page-header {
+    gap: 12px;
+
+    margin-bottom: 20px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .page-header p {
+    font-size: 13px;
+  }
+
+
+
+  .profile-card {
+    padding: 18px;
+
+    border-radius: 17px;
+  }
+
+  .patient-main-card {
+    align-items: flex-start;
+
+    padding: 20px;
+  }
+
+  .patient-avatar {
+    width: 62px;
+    height: 62px;
+
+    border-radius: 17px;
+
+    font-size: 24px;
+  }
+
+  .patient-main-info h2 {
+    font-size: 21px;
+  }
+
+  .stats-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 17px;
+  }
+
+  .stat-card strong {
+    font-size: 22px;
+  }
+
+  .patient-data-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* EJERCICIOS ASIGNADOS */
+
+  .assigned-exercise-item {
+    align-items: stretch;
+
+    flex-direction: column;
+
+    gap: 14px;
+  }
+
+  .assigned-exercise-actions {
+    width: 100%;
+  }
+
+  .delete-assignment-button {
+    width: 100%;
+  }
+
+  /* SESIONES */
+
+  .session-metrics {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+  /* MODAL */
+
+  .delete-exercise-name {
+  display: block;
+
+  width: 100%;
+
+  margin: 8px 0;
+
+  color: var(--rehab-text-566a7f);
+
+  font-size: 15px;
+  font-weight: 800;
+
+  text-align: center;
+
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+  .exercise-delete-modal {
+    --width: calc(100% - 28px);
+    --max-width: calc(100% - 28px);
+
+    --border-radius: 18px;
+  }
+
+  .exercise-delete-modal::part(content) {
+    border-radius: 18px;
+  }
+
+  .delete-modal-content {
+    padding:
+      26px
+      20px
+      22px;
+  }
+
+  .delete-modal-icon {
+    width: 56px;
+    height: 56px;
+
+    border-radius: 16px;
+
+    font-size: 26px;
+  }
+
+  .delete-modal-content h2 {
+    font-size: 20px;
+  }
+
+  .delete-modal-message {
+    font-size: 13px;
+  }
+
+  .delete-modal-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .delete-modal-cancel,
+  .delete-modal-confirm {
+    width: 100%;
+  }
+}
+
+/* ==================================
+   PANTALLAS PEQUEÑAS
+   ================================== */
+
+@media (max-width: 380px) {
+
+  .patient-main-card {
+    flex-direction: column;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .session-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+.edit-treatment-button { background: #696cff; color: white; border: 0; padding: 10px 14px; border-radius: 8px; cursor: pointer; }
+.edit-treatment-button:disabled { opacity: 0.6; }
+
+.add-assignment-button {
+  margin-left: auto; flex: 0 0 44px; width: 44px; height: 44px;
+  display: grid; place-items: center; border: 0; border-radius: 12px;
+  background: #696cff; color: white; cursor: pointer;
+  font-size: 30px; line-height: 1; box-shadow: 0 4px 12px rgba(105, 108, 255, 0.2);
+}
+.add-assignment-button:hover { background: #5558e8; }
+.add-assignment-button:focus-visible { outline: 3px solid #484bd0; outline-offset: 3px; }
+.add-assignment-button:disabled { opacity: 0.6; cursor: wait; }
+.section-header { gap: 16px; }
+
+.patient-report-button { @include actions.primary; display: flex; width: 100%; margin: 12px 0; }
+.stat-card { min-width: 0; }
+.stat-card small { display: block; line-height: 1.5; }
+
+.secondary-button { @include actions.secondary; }

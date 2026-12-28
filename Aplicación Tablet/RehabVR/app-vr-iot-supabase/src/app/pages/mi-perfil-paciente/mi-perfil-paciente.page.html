@@ -1,0 +1,146 @@
+<ion-content class="my-profile-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+
+  <div class="my-profile-container">
+
+    <header class="my-profile-toolbar">
+      <div>
+        <span class="eyebrow">Mi cuenta</span>
+        <h1>Mi perfil</h1>
+        <p>Información personal y estado de tu rehabilitación.</p>
+      </div>
+
+      <div class="account-status">
+        <span class="status-dot"></span>
+        {{ ejerciciosActivos > 0 ? 'Plan activo' : 'Sin plan activo' }}
+      </div>
+    </header>
+
+    <app-apariencia></app-apariencia>
+
+    @if (error) { <p role="alert">{{ error }}</p> }
+    @if (cargando) { <p>Cargando datos actuales…</p> }
+    @if (paciente) {
+    <section class="profile-hero-card">
+      <div class="profile-avatar">{{ iniciales }}</div>
+
+      <div class="profile-identity">
+        <span>Paciente</span>
+        <h2>{{ paciente?.nombre || 'Paciente' }}</h2>
+        <p>{{ paciente?.diagnostico || 'Diagnóstico pendiente' }}</p>
+      </div>
+
+      <div class="profile-progress">
+        <strong>{{ sinMeta ? '—' : progresoPlan + '%' }}</strong>
+        <span>progreso del plan</span>
+      </div>
+    </section>
+
+    <section class="profile-grid">
+
+      <article class="profile-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Información personal</span>
+            <h2>Datos de contacto</h2>
+          </div>
+        </div>
+
+        <div class="details-list">
+          <div class="detail-row">
+            <span>Correo electrónico</span>
+            <strong>{{ paciente?.correo || 'No registrado' }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Teléfono</span>
+            <strong>{{ paciente?.telefono || 'No registrado' }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>RUT</span>
+            <strong>{{ paciente?.rut || 'No registrado' }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Edad</span>
+            <strong>{{ edad }}</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="profile-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Plan de rehabilitación</span>
+            <h2>Seguimiento clínico</h2>
+          </div>
+        </div>
+
+        <div class="details-list">
+          <div class="detail-row">
+            <span>Kinesiólogo asignado</span>
+            <strong>{{ errorKine || kine?.nombre || 'Sin profesional asignado' }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Sesiones de ejercicio completadas</span>
+            <strong>{{ sesionesCompletadas }} de {{ sinMeta ? 'meta incompleta' : sesionesPlanificadas }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Ejercicios activos</span>
+            <strong>{{ ejerciciosActivos }} ejercicios</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Estado de cuenta</span>
+            <strong>{{ paciente?.cuentaActiva ? 'Activa' : 'Pendiente' }}</strong>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="clinical-summary-card">
+      <div class="clinical-summary-header">
+        <div>
+          <span class="eyebrow">Resumen actual</span>
+          <h2>Tu plan de ejercicios</h2>
+          <p>Las sesiones de ejercicio suman las asignaciones de todos tus ejercicios. Las citas con el kinesiólogo se coordinan por separado.</p>
+        </div>
+
+        <button class="summary-button" routerLink="/progreso-paciente">
+          Ver progreso
+        </button>
+      </div>
+
+      <div class="clinical-metrics">
+        <div><span>Sesiones de ejercicio completadas</span><strong>{{ sesionesCompletadas }}</strong></div>
+        <div><span>Sesiones de ejercicio asignadas</span><strong>{{ sinMeta ? 'Meta incompleta' : sesionesPlanificadas }}</strong></div>
+        <div><span>Notas del profesional</span><p>{{ paciente?.observacion || 'Sin notas registradas' }}</p></div>
+      </div>
+    </section>
+
+    <section class="profile-actions-card">
+      <div>
+        <h2>Gestiona tu rehabilitación</h2>
+        <p>Consulta tus ejercicios, sesiones y avance clínico.</p>
+      </div>
+
+      <div class="profile-actions">
+        <button class="secondary-button" routerLink="/mis-sesiones">
+          Ver sesiones
+        </button>
+
+        <button class="primary-button" routerLink="/mis-ejercicios">
+          Ver rutina
+        </button>
+      </div>
+    </section>
+
+    }
+  </div>
+</ion-content>
+
+<app-nav-paciente></app-nav-paciente>

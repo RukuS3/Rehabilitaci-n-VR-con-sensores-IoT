@@ -1,0 +1,1 @@
+Entrega v21. Instrucciones vigentes: LEEME_PRIMERO.txt y PARA_UNITY_EJERCICIO_3.txt. SQL nuevo: 21. La carpeta raspberry se conserva de la entrega anterior; el tercer ejercicio no la utiliza.

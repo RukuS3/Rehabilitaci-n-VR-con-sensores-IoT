@@ -1,0 +1,14 @@
+RESUMEN DE CAMBIOS - REHABVR ANGULAR/IONIC
+
+- Se mantuvo el frontend Ionic + Angular del proyecto app-vr-iot.
+- Se sustituyó el almacenamiento clínico en localStorage por Supabase.
+- Se conectó la app al mismo proyecto Supabase usado por la web SRD.
+- Se agregó autenticación real por rol (admin/kinesiologo/paciente).
+- Se agregaron guards de rutas.
+- Pacientes, ejercicios, asignaciones, sesiones y reportes ahora consultan PostgreSQL/Supabase.
+- Se adaptaron los IDs locales numéricos a UUID de Supabase.
+- Se creó el flujo de creación/activación de paciente mediante Edge Functions.
+- Se agregó una migración compatible que extiende, pero no rompe, el schema de SRD.
+- Se agregó Realtime para sensor_readings.
+- Se preserva historial: pacientes y ejercicios se desactivan en vez de borrarse físicamente.
+- La integración física Meta Quest/IoT todavía debe enviar sus lecturas; el modelo backend ya está preparado.

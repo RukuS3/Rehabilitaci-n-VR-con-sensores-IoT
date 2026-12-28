@@ -1,0 +1,40 @@
+RehabVR — Corrección de cancelación (10 de octubre de 2026)
+
+INSTALACIÓN
+1. Abrir Supabase > SQL Editor y ejecutar el contenido completo de
+   09_cancelar_sesion_propia.sql como administrador del proyecto.
+   Solo hace falta esta migración para esta corrección; no volver a ejecutar el esquema inicial.
+2. Instalar RehabVR-cancelacion.apk como actualización en la tablet.
+   Es una APK de depuración. Si Android indica conflicto de firma, usar Android Studio
+   con la misma firma utilizada para la instalación anterior; no borrar datos por defecto.
+3. Abrir la sesión activa del paciente y pulsar Cancelar sesión. Debe mostrar
+   cancelada y detener el contador. Volver a entrar para confirmar que no sigue activa.
+
+CAMBIOS
+- Cancelación autenticada mediante una función que verifica rol e identidad.
+- Solo permite cancelar sesiones propias; conserva sesiones ya completadas.
+- No habilita UPDATE general, no desactiva RLS ni cambia métricas clínicas.
+- Las consultas pendientes no pueden reactivar una sesión cancelada.
+- Mensajes de error distinguen falta de migración y rechazo del servidor.
+
+ALCANCE
+Apagar el visor todavía no envía un cierre a la tablet. El contador indica tiempo
+transcurrido desde la creación de la sesión, no tiempo de ejercicio validado.
+Esta entrega corrige la cancelación manual. Para cierre automático, la aplicación
+VR debe comunicar actividad periódica y cierre, con un mecanismo de servidor para
+resolver desconexiones. No se puede reconstruir la hora real de apagado de la sesión
+anterior: al cancelarla se registra la hora actual y no cuenta como completada.
+
+VERIFICACIÓN
+Compilación Angular de producción y assembleDebug Android correctos.
+Seis pruebas unitarias de cancelación pasaron en navegador (servicio simulado).
+La función SQL no fue ejecutada contra tu Supabase; falta probarla allí.
+Validar: paciente cancela sesión propia; otro paciente no puede; usuario anónimo no
+puede; repetir cancelación conserva el resultado; sesión completada no cambia.
+
+ARCHIVOS
+Tu carpeta del Escritorio contiene el código actualizado y los recursos Android.
+El ZIP incluye el proyecto sin dependencias ni cachés. Para instalar dependencias:
+npm ci
+Para reconstruir: npm run build y npx cap sync android; luego abrir Android Studio.
+El respaldo previo de los archivos reemplazados está en respaldo-escritorio.

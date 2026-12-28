@@ -1,0 +1,148 @@
+<ion-content class="my-exercises-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+  @else if (errorCarga) { <div class="data-load-error" role="alert"><p>{{ errorCarga }}</p><button type="button" (click)="recargar()">Reintentar</button></div> }
+  @else {
+
+  <div class="my-exercises-container">
+
+    <header class="my-exercises-toolbar">
+      <div>
+        <span class="eyebrow">Mi rutina</span>
+        <h1>Mis ejercicios</h1>
+        <p>Ejercicios asignados por tu kinesiólogo.</p>
+      </div>
+
+      <div class="routine-badge">
+        <span>Rutina</span>
+        <strong>Activa</strong>
+      </div>
+    </header>
+
+    <section class="routine-summary-card">
+      <div class="routine-icon">VR</div>
+
+      <div class="routine-summary-content">
+        <span>Plan de rehabilitación</span>
+        <h2>Movilidad y fortalecimiento de hombro</h2>
+        <p>
+          {{ ejercicios.length }} ejercicios asignados ·
+          {{ totalSesionesAsignadas }} sesiones planificadas ·
+          {{ totalSesionesCompletadas }} completadas
+        </p>
+      </div>
+
+      <div class="routine-progress">
+        <strong>{{ progresoGeneral }}%</strong>
+        <span>progreso</span>
+      </div>
+    </section>
+
+    @if (ejercicios.length > 0) {
+      <section class="exercise-list">
+        @for (ejercicio of ejercicios; track ejercicio.id) {
+          <article class="assigned-exercise-card">
+
+            <div class="exercise-top">
+              <div class="exercise-code">
+                {{ ejercicio.codigo }}
+              </div>
+
+              <div class="exercise-title">
+                <span>{{ ejercicio.tipo }}</span>
+                <h2>{{ ejercicio.nombre }}</h2>
+                <p>{{ ejercicio.descripcion }}</p>
+              </div>
+
+              <span
+                class="exercise-status"
+                [class.active]="ejercicio.estado === 'Activo'"
+                [class.pending]="ejercicio.estado === 'Pendiente'"
+                [class.completed]="ejercicio.estado === 'Completado'"
+              >
+                {{ ejercicio.estado }}
+              </span>
+            </div>
+
+            <div class="exercise-data-grid">
+              <div>
+                <span>Series</span>
+                <strong>{{ ejercicio.series }}</strong>
+              </div>
+
+              <div>
+                <span>Repeticiones</span>
+                <strong>{{ ejercicio.repeticiones }}</strong>
+              </div>
+
+              <div>
+                <span>Duración</span>
+                <strong>{{ ejercicio.duracion }} seg</strong>
+              </div>
+              <div><span>Descanso</span><strong>{{ ejercicio.descanso }} seg</strong></div>
+
+              <div>
+                <span>Sesiones</span>
+                <strong>{{ ejercicio.completadas }}/{{ ejercicio.total }}</strong>
+              </div>
+            </div>
+
+            <div class="exercise-progress-section">
+              <div class="progress-title">
+                <span>Avance del ejercicio</span>
+                <strong>{{ calcularProgreso(ejercicio) }}%</strong>
+              </div>
+
+              <div class="progress-track">
+                <div
+                  class="progress-fill"
+                  [style.width.%]="calcularProgreso(ejercicio)"
+                ></div>
+              </div>
+            </div>
+
+            <div class="exercise-instructions">
+              <strong>Indicaciones del kinesiólogo</strong>
+              <p>
+                {{ ejercicio.indicaciones || 'Sin observación médica adicional.' }}
+              </p>
+
+              <small>
+                Frecuencia: {{ ejercicio.frecuencia }} · Inicio:
+                {{ formatearFecha(ejercicio.fechaInicio) }}
+              </small>
+            </div>
+
+            <div class="exercise-actions">
+              <button class="instructions-button" type="button" (click)="verInstrucciones(ejercicio)">
+                Ver instrucciones
+              </button>
+
+              <button
+                class="session-button"
+                [routerLink]="['/sesion-vr']"
+                [queryParams]="{ asignacionId: ejercicio.id }"
+                [disabled]="ejercicio.estado !== 'Activo'"
+              >
+                Iniciar sesión VR
+              </button>
+            </div>
+
+          </article>
+        }
+      </section>
+    } @else {
+      <section class="empty-state">
+        <div class="empty-icon">+</div>
+        <h2>Aún no tienes ejercicios asignados</h2>
+        <p>
+          Cuando tu kinesiólogo asigne una rutina, aparecerá automáticamente
+          en esta sección.
+        </p>
+      </section>
+    }
+
+  </div>
+  }
+</ion-content>
+
+<app-nav-paciente></app-nav-paciente>

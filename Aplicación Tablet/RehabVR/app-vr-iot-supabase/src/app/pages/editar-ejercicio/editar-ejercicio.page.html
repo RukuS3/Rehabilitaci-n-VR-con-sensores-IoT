@@ -1,0 +1,57 @@
+<ion-content class="edit-exercise-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+
+  <div class="page-container">
+    <header class="page-header">
+      <button type="button" class="back-button" (click)="volver()" [disabled]="guardando" aria-label="Volver al perfil del paciente">
+        <span class="back-arrow" aria-hidden="true"></span>
+      </button>
+      <div><span class="eyebrow">Tratamiento individual</span><h1>Editar ejercicio asignado</h1>
+        <p>Configura el tratamiento de tu paciente.</p></div>
+    </header>
+
+    @if (cargando) { <div class="loading-card" role="status">Cargando tratamiento…</div> }
+    @if (!cargando && asignacion && paciente) {
+      <section class="patient-summary" aria-label="Paciente y ejercicio seleccionados">
+        <div><span>Paciente</span><strong>{{ paciente.nombre }}</strong></div>
+        <div><span>Ejercicio</span><strong>{{ asignacion.ejercicio.nombre }}</strong></div>
+        <div><span>Sesiones de ejercicio completadas</span><strong>{{ asignacion.sesionesCompletadas }} / {{ asignacion.sesionesAsignadas }}</strong></div>
+      </section>
+      <form class="treatment-editor" (ngSubmit)="guardarCambios()">
+        <h3>Configuración del tratamiento</h3>
+        <p>Los cambios se aplican únicamente a esta asignación de {{ paciente.nombre }}.</p>
+        <fieldset [disabled]="guardando">
+          <div class="treatment-fields">
+            <label>Total de sesiones de ejercicio<input name="sesionesAsignadas" type="number" [min]="asignacion.sesionesCompletadas || 1" step="1" required [(ngModel)]="formulario.sesionesAsignadas" /></label>
+            <label>Series<input name="series" type="number" min="1" step="1" required [(ngModel)]="formulario.series" /></label>
+            <label>Repeticiones<input name="repeticiones" type="number" min="1" step="1" required [(ngModel)]="formulario.repeticiones" /></label>
+            <label>Segundos por repetición<input name="duracion" type="number" min="1" step="1" required [(ngModel)]="formulario.duracion" /></label>
+            <label>Descanso entre series (segundos)<input name="descanso" type="number" min="0" step="1" required [(ngModel)]="formulario.descanso" /></label>
+          </div>
+          <label for="frecuencia">Frecuencia semanal
+            <select id="frecuencia" name="frecuencia" required [(ngModel)]="formulario.frecuencia">
+              <option value="" disabled>Seleccionar frecuencia</option>
+              @for (frecuencia of frecuencias; track frecuencia) {
+                <option [value]="frecuencia">{{ frecuencia }}</option>
+              }
+              @if (asignacion.frecuencia && !frecuencias.includes(asignacion.frecuencia)) {
+                <option [value]="asignacion.frecuencia">{{ asignacion.frecuencia }} (registrada)</option>
+              }
+            </select>
+          </label>
+          <label>Indicaciones para este paciente<textarea name="observacion" rows="4" [(ngModel)]="formulario.observacion"></textarea></label>
+          <p>El total incluye las sesiones ya completadas; no es el número de series ni de citas. El historial se mantiene.</p>
+          @if (asignacion.estado === 'Pendiente') { <p>Esta pauta está pendiente. Guardarla con sesiones por realizar la dejará activa para el paciente.</p> }
+          @if (asignacion.estado === 'Completado') { <p>Este tratamiento está completado. Para continuarlo, aumenta el total por encima de {{ asignacion.sesionesCompletadas }} sesiones.</p> }
+          <button type="submit">{{ guardando ? 'Guardando…' : 'Guardar tratamiento' }}</button>
+          <button type="button" (click)="volver()">Cancelar</button>
+        </fieldset>
+        @if (mensajeError) { <p class="treatment-error" role="alert">{{ mensajeError }}</p> }
+      <p>Cada serie: {{ (formulario.repeticiones || 0) * (formulario.duracion || 0) }} s de trabajo.
+            Total programado: {{ (formulario.series || 0) * (formulario.repeticiones || 0) * (formulario.duracion || 0) + ((formulario.series || 1) - 1) * (formulario.descanso || 0) }} s, incluyendo descansos entre series. Las pausas por postura o desconexión no consumen tiempo de trabajo.</p>
+</form>
+    } @else if (!cargando && mensajeError) {
+      <div class="error-card" role="alert">{{ mensajeError }}</div>
+    }
+  </div>
+</ion-content>

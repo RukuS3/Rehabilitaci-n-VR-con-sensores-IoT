@@ -1,0 +1,210 @@
+@use '../../shared/styles/back-button';
+/* ==============================
+   FONDO GENERAL
+   ============================== */
+.assign-page {
+  --background: var(--rehab-background-f5f5f9);
+}
+
+.assign-container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ==============================
+   CABECERA CON BOTÓN VOLVER
+   ============================== */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+
+
+.page-header h2 {
+  margin: 0;
+  color: var(--rehab-text-566a7f);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.page-header p {
+  margin-top: 4px;
+  color: var(--rehab-muted-8592a3);
+  font-size: 14px;
+}
+
+/* ==============================
+   TARJETA DEL FORMULARIO
+   ============================== */
+.form-card {
+  background: var(--rehab-surface);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(67, 89, 113, 0.12);
+}
+
+.form-title {
+  margin-bottom: 24px;
+}
+
+.subtitle {
+  color: var(--rehab-accent-696cff);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-title h1 {
+  margin: 8px 0 0;
+  color: var(--rehab-text-566a7f);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+/* ==============================
+   CAMPOS DEL FORMULARIO
+   ============================== */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-group.full {
+  width: 100%;
+}
+
+.form-group label {
+  color: var(--rehab-text-566a7f);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid var(--rehab-border-d9dee3);
+  border-radius: 12px;
+  padding: 14px;
+  color: var(--rehab-text-566a7f);
+  background: var(--rehab-surface);
+  font-size: 15px;
+  outline: none;
+}
+
+.form-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #696cff;
+  box-shadow: 0 0 0 3px rgba(105, 108, 255, 0.12);
+}
+
+/* ==============================
+   RESUMEN DE ASIGNACIÓN
+   ============================== */
+.preview-card {
+  background: var(--rehab-surface-soft-f8f8fb);
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 8px;
+}
+
+.preview-card h3 {
+  margin: 0 0 16px;
+  color: var(--rehab-text-566a7f);
+  font-size: 20px;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.preview-grid div {
+  background: var(--rehab-surface);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.preview-grid span {
+  display: block;
+  color: var(--rehab-muted-8592a3);
+  font-size: 12px;
+}
+
+.preview-grid strong {
+  display: block;
+  color: var(--rehab-text-566a7f);
+  margin-top: 6px;
+}
+
+/* ==============================
+   BOTONES
+   ============================== */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.primary-button,
+.secondary-button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: #696cff;
+  color: #ffffff;
+}
+
+.secondary-button {
+  background: var(--rehab-primary-soft-f0f0ff);
+  color: var(--rehab-accent-696cff);
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 800px) {
+  .form-grid,
+  .preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .assign-container {
+    padding: 16px;
+  }
+}

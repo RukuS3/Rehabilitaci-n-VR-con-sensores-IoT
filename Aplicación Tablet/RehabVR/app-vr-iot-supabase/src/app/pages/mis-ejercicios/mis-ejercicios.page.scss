@@ -1,0 +1,462 @@
+/* ==================================
+   FONDO GENERAL
+   ================================== */
+.my-exercises-page {
+  --background: var(--rehab-background-f5f5f9);
+}
+
+.my-exercises-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding:
+    calc(28px + var(--rehab-content-inset-top, 0px))
+    20px
+    calc(118px + var(--rehab-content-inset-bottom, 0px));
+}
+
+/* ==================================
+   CABECERA PRINCIPAL
+   ================================== */
+.my-exercises-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  margin-bottom: 18px;
+  padding: 22px;
+
+  background: var(--rehab-surface);
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(67, 89, 113, 0.1);
+}
+
+.eyebrow {
+  color: var(--rehab-accent-696cff);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.my-exercises-toolbar h1 {
+  margin: 6px 0 4px;
+  color: var(--rehab-text-566a7f);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.my-exercises-toolbar p {
+  margin: 0;
+  color: var(--rehab-muted-8592a3);
+  font-size: 14px;
+}
+
+.routine-badge {
+  min-width: 80px;
+  padding: 10px 12px;
+
+  text-align: center;
+  background: var(--rehab-success-soft-e8fadf);
+  border-radius: 16px;
+}
+
+.routine-badge span {
+  display: block;
+  color: var(--rehab-muted-8592a3);
+  font-size: 11px;
+}
+
+.routine-badge strong {
+  display: block;
+  margin-top: 4px;
+  color: #71dd37;
+  font-size: 13px;
+}
+
+/* ==================================
+   RESUMEN DE RUTINA
+   ================================== */
+.routine-summary-card {
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  align-items: center;
+  gap: 16px;
+
+  margin-bottom: 18px;
+  padding: 22px;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #696cff, #8587ff);
+  border-radius: 22px;
+  box-shadow: 0 10px 24px rgba(105, 108, 255, 0.24);
+}
+
+.routine-icon {
+  width: 54px;
+  height: 54px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 16px;
+  color: var(--rehab-accent-696cff);
+  background: var(--rehab-surface);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.routine-summary-content span {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.routine-summary-content h2 {
+  margin: 5px 0;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.routine-summary-content p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+}
+
+.routine-progress {
+  min-width: 70px;
+  text-align: center;
+}
+
+.routine-progress strong {
+  display: block;
+  font-size: 25px;
+}
+
+.routine-progress span {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+}
+
+/* ==================================
+   TARJETAS DE EJERCICIOS
+   ================================== */
+.exercise-list {
+  display: grid;
+  gap: 18px;
+}
+
+.assigned-exercise-card {
+  padding: 22px;
+
+  background: var(--rehab-surface);
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(67, 89, 113, 0.1);
+}
+
+.exercise-top {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: start;
+  gap: 14px;
+
+  margin-bottom: 18px;
+}
+
+.exercise-code {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--rehab-accent-696cff);
+  background: var(--rehab-primary-soft-e7e7ff);
+  border-radius: 14px;
+  font-weight: 800;
+}
+
+.exercise-title span {
+  color: var(--rehab-accent-696cff);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.exercise-title h2 {
+  margin: 5px 0 4px;
+  color: var(--rehab-text-566a7f);
+  font-size: 21px;
+}
+
+.exercise-title p {
+  margin: 0;
+  color: var(--rehab-muted-8592a3);
+  font-size: 13px;
+}
+
+.exercise-status {
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.exercise-status.active {
+  color: #71dd37;
+  background: var(--rehab-success-soft-e8fadf);
+}
+
+.exercise-status.pending {
+  color: #ffab00;
+  background: var(--rehab-warning-soft-fff2d6);
+}
+
+/* ==================================
+   DATOS DEL EJERCICIO
+   ================================== */
+.exercise-data-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.exercise-data-grid div {
+  padding: 14px;
+  background: var(--rehab-surface-soft-f8f8fb);
+  border-radius: 14px;
+}
+
+.exercise-data-grid span {
+  display: block;
+  color: var(--rehab-muted-8592a3);
+  font-size: 12px;
+}
+
+.exercise-data-grid strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--rehab-text-566a7f);
+  font-size: 18px;
+}
+
+/* ==================================
+   AVANCE
+   ================================== */
+.exercise-progress-section {
+  margin-bottom: 18px;
+}
+
+.progress-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 8px;
+  color: var(--rehab-muted-697a8d);
+  font-size: 13px;
+}
+
+.progress-title strong {
+  color: var(--rehab-accent-696cff);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+
+  background: var(--rehab-border-eceef1);
+  border-radius: 999px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #696cff;
+  border-radius: 999px;
+}
+
+/* ==================================
+   INDICACIONES
+   ================================== */
+.exercise-instructions {
+  padding: 16px;
+  background: var(--rehab-info-soft-eef9fc);
+  border-radius: 16px;
+}
+
+.exercise-instructions strong {
+  color: var(--rehab-text-566a7f);
+  font-size: 14px;
+}
+
+.exercise-instructions p {
+  margin: 6px 0 0;
+  color: var(--rehab-muted-697a8d);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ==================================
+   BOTONES
+   ================================== */
+.exercise-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.instructions-button,
+.session-button {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.instructions-button {
+  color: var(--rehab-accent-696cff);
+  background: var(--rehab-primary-soft-f0f0ff);
+}
+
+.session-button {
+  color: #ffffff;
+  background: #696cff;
+}
+
+.session-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ==================================
+   RESPONSIVE
+   ================================== */
+@media (max-width: 650px) {
+  .my-exercises-container {
+    padding:
+      calc(20px + var(--rehab-content-inset-top, 0px))
+      16px
+      calc(118px + var(--rehab-content-inset-bottom, 0px));
+  }
+
+  .my-exercises-toolbar,
+  .routine-summary-card {
+    align-items: flex-start;
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .my-exercises-toolbar h1 {
+    font-size: 24px;
+  }
+
+  .routine-summary-card {
+    display: flex;
+  }
+
+  .routine-progress {
+    text-align: left;
+  }
+
+  .exercise-data-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .exercise-top {
+    grid-template-columns: 48px 1fr;
+  }
+
+  .exercise-status {
+    grid-column: 1 / -1;
+    width: fit-content;
+  }
+
+  .exercise-actions {
+    flex-direction: column;
+  }
+
+  .instructions-button,
+  .session-button {
+    width: 100%;
+  }
+}
+
+ion-menu-button.menu-button {
+  --color: var(--rehab-accent-696cff);
+  --padding-start: 0;
+  --padding-end: 0;
+
+  width: 44px;
+  height: 44px;
+  margin: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--rehab-primary-soft-f0f0ff);
+  border-radius: 12px;
+}
+
+@media (max-width: 650px) {
+  .toolbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.exercise-status.completed {
+  color: var(--rehab-accent-696cff);
+  background: var(--rehab-primary-soft-eeeeff);
+}
+
+.exercise-instructions small {
+  display: block;
+  margin-top: 10px;
+  color: var(--rehab-muted-8592a3);
+  font-size: 12px;
+}
+
+.empty-state {
+  padding: 42px 24px;
+  text-align: center;
+
+  background: var(--rehab-surface);
+  border-radius: 22px;
+  box-shadow: 0 8px 28px rgba(67, 89, 113, 0.1);
+}
+
+.empty-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--rehab-accent-696cff);
+  background: var(--rehab-primary-soft-e7e7ff);
+  border-radius: 18px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.empty-state h2 {
+  margin: 0;
+  color: var(--rehab-text-566a7f);
+  font-size: 20px;
+}
+
+.empty-state p {
+  max-width: 430px;
+  margin: 8px auto 0;
+
+  color: var(--rehab-muted-8592a3);
+  font-size: 14px;
+  line-height: 1.5;
+}

@@ -1,0 +1,29 @@
+<section class="vr-only">
+ <div class="title"><div><span class="badge">EJERCICIO 3 · SOLO VISOR</span><h2>Elevación de brazos hacia adelante</h2></div><button type="button" (click)="cargar()" [disabled]="cargando">{{cargando?'Consultando…':'Actualizar lecturas'}}</button></div>
+ <p>Sin sensor externo. {{ enVivo ? 'La consulta se actualiza cada 5 segundos mientras esta vista está abierta.' : 'Registro de la sesión seleccionada.' }}</p>
+ @if(error){<p class="notice" role="alert">{{error}} @if(actualizado){Los valores visibles corresponden a la última consulta correcta, a las {{actualizado}}.}</p>}
+ @if(registro.aviso){<p class="notice">{{registro.aviso}}</p>}
+ @if(registro.disponible){
+  @if(!registro.muestras.length){<p class="notice">Todavía no se recibieron mediciones del visor para esta sesión.</p>}
+  @else{
+   <div class="stats"><article><span>Repeticiones registradas</span><strong>{{numero(resumen.repeticiones)}}</strong></article><article><span>Máxima izquierda estimada</span><strong>{{numero(resumen.izquierda)}}{{resumen.izquierda===null?'':'°'}}</strong></article><article><span>Máxima derecha estimada</span><strong>{{numero(resumen.derecha)}}{{resumen.derecha===null?'':'°'}}</strong></article></div>
+   <p>Se cuentan eventos de repetición durante trabajo, una vez por ciclo y número. El visor reconoce la repetición al mantener la altura objetivo; esto no confirma el descenso completo.</p>
+   <div class="quality"><span><b>{{resumen.correctas}}</b> muestras dentro del criterio</span><span><b>{{resumen.incorrectas}}</b> fuera del criterio</span><span><b>{{resumen.sinEvaluar}}</b> sin evaluar</span></div>
+   <p>{{resumen.observadas}} muestras periódicas de postura evaluadas durante trabajo. {{resumen.sinSeguimiento}} muestras con seguimiento incompleto. Son muestras, no segundos ni cantidad de errores independientes.</p>
+   <h3>Elevación estimada durante trabajo</h3><p class="legend"><span>● Izquierda</span><span>● Derecha</span></p>
+   @if(resumen.izquierda!==null||resumen.derecha!==null){
+    <svg viewBox="0 0 680 248" role="img" aria-label="Elevación estimada en grados de los brazos izquierdo y derecho a lo largo de la sesión">
+     @for(tick of [0,90,180];track tick){<line x1="45" x2="645" [attr.y1]="210-tick" [attr.y2]="210-tick" class="grid"/><text x="5" [attr.y]="214-tick">{{tick}}°</text>}
+     @for(segment of grafico.izquierda;track $index){<polyline [attr.points]="puntos(segment)" class="left"/>@if(segment.length===1){<circle [attr.cx]="segment[0].x" [attr.cy]="segment[0].y" r="3" class="left-point"/>}}
+     @for(segment of grafico.derecha;track $index){<polyline [attr.points]="puntos(segment)" class="right"/>@if(segment.length===1){<circle [attr.cx]="segment[0].x" [attr.cy]="segment[0].y" r="3" class="right-point"/>}}
+     <text x="45" y="238">0 s</text><text x="645" y="238" text-anchor="end">{{numero(grafico.duracion)}} s</text>
+    </svg>
+   }@else{<p>No hay ángulos de trabajo para representar.</p>}
+   <p class="muted">Huecos de más de 3 segundos, falta de seguimiento, descansos y reinicios no se unen. Los datos ausentes no se reemplazan por cero.</p>
+   <h3>Últimas muestras de trabajo</h3><div class="table-wrap"><table><thead><tr><th>Hora / serie</th><th>Izquierda</th><th>Derecha</th><th>Observación del visor</th></tr></thead><tbody>
+    @for(r of ultimas;track r.id){<tr><td>{{fecha(r.recorded_at)}} · {{r.series_index}}<small>{{r.sample_kind==='repetition'?'Repetición registrada':'Muestra periódica'}}</small></td><td>{{numero(r.left_elevation_deg)}}{{r.left_elevation_deg===null?'':'°'}}</td><td>{{numero(r.right_elevation_deg)}}{{r.right_elevation_deg===null?'':'°'}}</td><td>{{alertas(r).join(' · ')}}</td></tr>}
+   </tbody></table></div>
+  }
+ }
+ <p class="muted">{{limitacion}}</p>@if(actualizado){<p class="muted">Última consulta correcta: {{actualizado}}.</p>}
+</section>

@@ -1,0 +1,735 @@
+<ion-content class="patient-profile-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+
+
+  <div class="profile-container">
+
+    <!-- ==================================
+         HEADER
+         ================================== -->
+
+    <header class="page-header">
+
+      <button
+        type="button"
+        class="back-button"
+        (click)="volver()"
+        aria-label="Volver al inicio"
+      >
+        <span class="back-arrow"></span>
+      </button>
+
+      <div>
+
+        <span class="eyebrow">
+          Perfil del paciente
+        </span>
+
+        <h1>
+          Información clínica
+        </h1>
+
+        <p>
+          Seguimiento del paciente,
+          sesiones y resultados de rehabilitación.
+        </p>
+
+      </div>
+
+    </header>
+
+
+    <!-- ==================================
+         CARGANDO
+         ================================== -->
+
+    @if (cargando) {
+
+      <section
+        class="profile-card loading-profile"
+      >
+
+        <div
+          class="loading-avatar"
+        ></div>
+
+        <div class="loading-info">
+
+          <div
+            class="skeleton skeleton-name"
+          ></div>
+
+          <div
+            class="skeleton skeleton-text"
+          ></div>
+
+          <div
+            class="skeleton skeleton-small"
+          ></div>
+
+        </div>
+
+      </section>
+
+    }
+
+
+    <!-- ==================================
+         ERROR AL CARGAR
+         ================================== -->
+
+    @else if (!paciente) {
+
+      <section
+        class="profile-card error-card"
+      >
+
+        <h2>
+          Paciente no encontrado
+        </h2>
+
+        <p>
+          {{
+            mensajeError ||
+            'No fue posible cargar la información del paciente.'
+          }}
+        </p>
+
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="volver()"
+        >
+          Volver
+        </button>
+
+      </section>
+
+    }
+
+
+    <!-- ==================================
+         PACIENTE CARGADO
+         ================================== -->
+
+    @else {
+
+
+      <!-- ==================================
+           DATOS PRINCIPALES
+           ================================== -->
+
+      <section
+        class="profile-card patient-main-card"
+      >
+
+        <div class="patient-avatar">
+
+          {{
+            paciente.nombre
+              .charAt(0)
+              .toUpperCase()
+          }}
+
+        </div>
+
+        <div class="patient-main-info">
+
+          <span class="patient-label">
+            Paciente
+          </span>
+
+          <h2>
+            {{ paciente.nombre }}
+          </h2>
+
+          @if (paciente.diagnostico) {
+
+            <p class="diagnosis">
+              {{ paciente.diagnostico }}
+            </p>
+
+          } @else {
+
+            <p class="diagnosis empty">
+              Sin diagnóstico registrado
+            </p>
+
+          }
+
+        </div>
+
+      </section>
+
+
+      <!-- ==================================
+           MÉTRICAS
+           ================================== -->
+
+      <section class="stats-grid">
+        <article class="stat-card"><span>Sesiones de ejercicio completadas</span><strong>{{ totalCompletado }} / {{ sinMeta ? 'meta incompleta' : totalAsignado }}</strong><small>Plan completo; citas con el kinesiólogo aparte</small></article>
+        <article class="stat-card"><span>Informe del paciente</span><button class="patient-report-button" routerLink="/reportes" [queryParams]="{ pacienteId: paciente.id }">Ver gráficos y descargar PDF</button><small>Distancia en cm, sin conversión a grados de ROM</small></article>
+      </section>
+      <app-historial-distancia [pacienteId]="paciente.id" />
+
+
+
+      <!-- ==================================
+           DATOS DEL PACIENTE
+           ================================== -->
+
+      <section class="profile-card">
+
+        <div class="section-header">
+
+          <div>
+
+            <span class="eyebrow">
+              Información
+            </span>
+
+            <h3>
+              Datos del paciente
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="patient-data-grid">
+
+          <div class="data-item">
+
+            <span>
+              Nombre
+            </span>
+
+            <strong>
+              {{ paciente.nombre }}
+            </strong>
+
+          </div>
+
+
+          <div class="data-item">
+
+            <span>
+              RUT
+            </span>
+
+            <strong>
+              {{
+                paciente.rut ||
+                'No registrado'
+              }}
+            </strong>
+
+          </div>
+
+
+          <div class="data-item">
+
+            <span>
+              Correo
+            </span>
+
+            <strong>
+              {{
+                paciente.correo ||
+                'No registrado'
+              }}
+            </strong>
+
+          </div>
+
+
+          <div class="data-item">
+
+            <span>
+              Teléfono
+            </span>
+
+            <strong>
+              {{
+                paciente.telefono ||
+                'No registrado'
+              }}
+            </strong>
+
+          </div>
+
+
+          <div class="data-item">
+
+            <span>
+              Fecha de nacimiento
+            </span>
+
+            <strong>
+              {{
+                paciente.fechaNacimiento ||
+                'No registrada'
+              }}
+            </strong>
+
+          </div>
+
+
+          <div class="data-item">
+
+            <span>
+              Estado de cuenta
+            </span>
+
+            <strong
+              [class.active-account]="
+                paciente.cuentaActiva
+              "
+            >
+              {{
+                paciente.cuentaActiva
+                  ? 'Activa'
+                  : 'Pendiente'
+              }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==================================
+           INFORMACIÓN CLÍNICA
+           ================================== -->
+
+      <section class="profile-card">
+
+        <div class="section-header">
+
+          <div>
+
+            <span class="eyebrow">
+              Antecedentes
+            </span>
+
+            <h3>
+              Información clínica
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="clinical-block">
+
+          <span>
+            Diagnóstico
+          </span>
+
+          <p>
+            {{
+              paciente.diagnostico ||
+              'Sin diagnóstico registrado.'
+            }}
+          </p>
+
+        </div>
+
+
+        <div class="clinical-block">
+
+          <span>
+            Observaciones clínicas
+          </span>
+
+          <p>
+            {{
+              paciente.observacion ||
+              'Sin observaciones registradas.'
+            }}
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==================================
+           EJERCICIOS ASIGNADOS
+           ================================== -->
+
+      <section class="profile-card">
+
+        <div class="section-header">
+
+          <div>
+
+            <span class="eyebrow">
+              Rehabilitación
+            </span>
+
+            <h3>
+              Ejercicios asignados
+            </h3>
+
+          </div>
+          @if (puedeGestionarTratamiento) {
+            <button type="button" class="add-assignment-button" routerLink="/asignar-ejercicio"
+              [queryParams]="{ id: paciente.id }" aria-label="Asignar ejercicio a este paciente"
+              title="Asignar ejercicio">
+              <span aria-hidden="true">+</span>
+            </button>
+          }
+        </div>
+        @if (asignaciones.length === 0) {
+
+          <div class="empty-state">
+
+            <strong>
+              Sin ejercicios asignados
+            </strong>
+
+            <p>
+              El paciente todavía no tiene
+              ejercicios asignados.
+            </p>
+
+          </div>
+
+        } @else {
+
+          <div class="assigned-exercises-list">
+
+            @for (
+              asignacion of asignaciones;
+              track asignacion.id
+            ) {
+
+              <article
+                class="assigned-exercise-item"
+              >
+
+                <!-- INFORMACIÓN DEL EJERCICIO -->
+
+                <div
+                  class="assigned-exercise-info"
+                >
+
+                  <strong
+                    class="assigned-exercise-name"
+                  >
+                    {{
+                      asignacion.ejercicio.nombre
+                    }}
+                  </strong>
+
+                  <span
+                    class="assigned-exercise-details"
+                  >
+
+                    {{
+                      asignacion.ejercicio.series
+                    }}
+                    series
+
+                    ·
+
+                    {{
+                      asignacion.ejercicio.repeticiones
+                    }}
+                    repeticiones
+
+                    ·
+
+                    {{
+                      asignacion.ejercicio.duracion
+                    }}
+                    segundos
+
+                  </span>
+
+                </div>
+
+
+                <!-- ACCIONES -->
+
+                @if (puedeGestionarTratamiento) {
+                <div
+                  class="assigned-exercise-actions"
+                >
+                  <button type="button" class="edit-treatment-button"
+                    
+                    [routerLink]="['/editar-ejercicio', asignacion.id]" [queryParams]="{ pacienteId: paciente.id }">{{ asignacion.estado === 'Completado' ? 'Editar / ampliar tratamiento' : 'Editar tratamiento' }}</button>
+
+                  <button
+                    type="button"
+                    class="delete-assignment-button"
+                    (click)="confirmarEliminarAsignacion(
+                      asignacion.id,
+                      asignacion.ejercicio.nombre
+                    )"
+                  >
+                    Eliminar
+                  </button>
+
+                </div>
+                }
+
+              </article>
+
+            }
+
+          </div>
+
+        }
+
+      </section>
+
+
+      <!-- ==================================
+           SESIONES RECIENTES
+           ================================== -->
+
+      <section class="profile-card">
+
+        <div class="section-header">
+
+          <div>
+
+            <span class="eyebrow">
+              Rehabilitación
+            </span>
+
+            <h3>
+              Sesiones recientes
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        @if (sesiones.length === 0) {
+
+          <div class="empty-state">
+
+            <strong>
+              Sin sesiones registradas
+            </strong>
+
+            <p>
+              El paciente todavía no tiene
+              sesiones de rehabilitación completadas.
+            </p>
+
+          </div>
+
+        } @else {
+
+          <div class="sessions-list">
+
+            @for (
+              sesion of sesiones;
+              track sesion.id
+            ) {
+
+              <article class="session-item">
+
+                <div class="session-info">
+
+                  <strong>
+                    {{
+                      sesion.ejercicio.nombre
+                    }}
+                  </strong>
+
+                  <span>
+                    {{ sesion.fecha }}
+                  </span>
+
+                </div>
+
+
+                <div class="session-metrics">
+
+                  <div>
+
+                    <span>
+                      ROM
+                    </span>
+
+                    <strong>
+                      {{ sesion.rom }}°
+                    </strong>
+
+                  </div>
+
+
+                  <div>
+
+                    <span>
+                      Precisión
+                    </span>
+
+                    <strong>
+                      {{ sesion.precision }}%
+                    </strong>
+
+                  </div>
+
+
+                  <div>
+
+                    <span>
+                      Simetría
+                    </span>
+
+                    <strong>
+                      {{ sesion.simetria }}%
+                    </strong>
+
+                  </div>
+
+
+                  <div>
+
+                    <span>
+                      Duración
+                    </span>
+
+                    <strong>
+                      {{ sesion.duracionMin }} min
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            }
+
+          </div>
+
+        }
+
+      </section>
+
+    }
+
+  </div>
+
+
+  <!-- ==================================
+       MODAL ELIMINAR EJERCICIO
+       ================================== -->
+
+  <ion-modal
+    class="exercise-delete-modal"
+    [isOpen]="mostrarConfirmacionEliminar"
+    [backdropDismiss]="!eliminandoAsignacion"
+    (didDismiss)="modalCerrado()"
+  >
+
+    <ng-template>
+
+      <div class="delete-modal-content">
+
+        <!-- ICONO -->
+
+        <div class="delete-modal-icon">
+          !
+        </div>
+
+
+        <!-- TÍTULO -->
+
+        <h2>
+          Eliminar ejercicio
+        </h2>
+
+
+        <!-- MENSAJE -->
+
+        <p class="delete-modal-message">
+
+        ¿Estás seguro de eliminar
+
+        <strong class="delete-exercise-name">
+          "{{ nombreEjercicioAEliminar }}"
+        </strong>
+
+        de los ejercicios asignados
+        a este paciente?
+
+        </p>
+
+
+        <!-- ACLARACIÓN -->
+
+        <div class="delete-modal-info">
+
+          Se retira del plan de este paciente. Las sesiones, lecturas e informes anteriores se conservan.
+
+        </div>
+
+
+        <!-- ERROR -->
+
+        @if (errorEliminacion) {
+
+          <div class="delete-modal-error">
+
+            {{ errorEliminacion }}
+
+          </div>
+
+        }
+
+
+        <!-- BOTONES -->
+
+        <div class="delete-modal-actions">
+
+          <button
+            type="button"
+            class="delete-modal-cancel"
+            [disabled]="eliminandoAsignacion"
+            (click)="cancelarEliminacion()"
+          >
+            Cancelar
+          </button>
+
+
+          <button
+            type="button"
+            class="delete-modal-confirm"
+            [disabled]="eliminandoAsignacion"
+            (click)="confirmarEliminacion()"
+          >
+
+            @if (eliminandoAsignacion) {
+
+              Eliminando...
+
+            } @else {
+
+              Eliminar
+
+            }
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </ng-template>
+
+  </ion-modal>
+
+</ion-content>

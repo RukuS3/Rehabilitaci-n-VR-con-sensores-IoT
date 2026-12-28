@@ -1,0 +1,93 @@
+<section class="distance-panel">
+  <header><div><span class="eyebrow">Registro de la sesión</span><h2>{{ titulo }}</h2></div>
+    <button type="button" (click)="cargar()" [disabled]="cargando">{{ cargando ? 'Cargando…' : 'Actualizar lecturas' }}</button></header>
+  @if (error) { <p class="error" role="alert">{{ error }}</p> }
+  @else if (cargando) { <app-estado-carga mensaje="Cargando distancia y eventos del visor…"></app-estado-carga> }
+  @else {
+    <div class="posture-summary"><div><span>Pérdidas de postura registradas</span><strong>{{ postura.cantidad === null ? 'Sin datos' : postura.cantidad }}</strong></div>
+      <p>Cada marca representa una pausa por pérdida de postura confirmada durante el trabajo. Una misma pausa cuenta una sola vez; descansos y desconexiones no se cuentan como errores de postura.</p></div>
+    @if (postura.aviso) { <p class="event-notice" role="status">{{ postura.aviso }}</p> }
+    @if (postura.inicio !== null) { <p class="caption">Registro de eventos habilitado desde {{ fecha(postura.inicio) }}. El conteo corresponde a pérdidas registradas, no a intervalos sin conexión o sin seguimiento.</p> }
+    @if (sensores.length > 1) {
+      <label>Sensor de distancia<select [ngModel]="sensorId" (ngModelChange)="seleccionarSensor($event)">
+        <option value="">Selecciona un sensor</option>@for (sensor of sensores; track sensor.id) { <option [value]="sensor.id">{{ sensor.nombre }}</option> }
+      </select></label>
+    }
+    @if (resumen.puntos.length) {
+      <p class="measurement-note"><strong>Medidas observadas, sin clasificación de movilidad.</strong> La variación es la diferencia entre la distancia máxima y mínima.</p>
+      @if (sinEvaluacionRango) { <p class="notice">{{ sinEvaluacionRango }} lecturas de distancia sin evaluación de rango. Se muestran los valores registrados, sin clasificarlos como correctos o incorrectos.</p> }
+      <div class="metrics">
+        <div><span>Mínima observada</span><strong>{{ numero(resumen.minimo) }} cm</strong></div>
+        <div><span>Máxima observada</span><strong>{{ numero(resumen.maximo) }} cm</strong></div>
+        <div><span>Variación total</span><strong>{{ numero(resumen.recorrido) }}{{ resumen.recorrido === null ? '' : ' cm' }}</strong></div>
+        <div><span>Muestras representadas</span><strong>{{ resumen.puntos.length }}</strong></div>
+      </div>
+    } @else { <p>No hay distancias válidas para el sensor seleccionado. Los eventos del visor pueden consultarse igualmente.</p> }
+    @if (resumen.puntos.length || marcasPostura.length) {
+      <div class="chart-legend"><span><i class="legend-distance"></i> Distancia (cm)</span><span><i class="legend-posture"></i> Pérdida de postura</span>@if (huecos.length) { <span><i class="legend-gap"></i> Sin lecturas</span> }</div>
+      <svg viewBox="0 0 720 290" role="img" aria-label="Distancia y pérdidas de postura en el tiempo. Las franjas sombreadas indican intervalos sin lecturas; su detalle aparece debajo del gráfico.">
+        @for (hueco of huecos; track hueco.inicio) {
+          <rect [attr.x]="hueco.x" y="30" [attr.width]="hueco.ancho" height="190" class="gap-band"><title>Intervalo {{ hueco.numero }}: {{ numero(hueco.segundos) }} segundos sin lecturas representadas. Causa sin confirmar.</title></rect>
+          <line [attr.x1]="hueco.x" y1="30" [attr.x2]="hueco.x" y2="220" class="gap-edge" />
+          <line [attr.x1]="hueco.x + hueco.ancho" y1="30" [attr.x2]="hueco.x + hueco.ancho" y2="220" class="gap-edge" />
+          @if (hueco.ancho >= 28) {
+            <text [attr.x]="hueco.x + hueco.ancho / 2" y="52" text-anchor="middle" class="gap-number">{{ hueco.numero }}</text>
+          }
+          @if (hueco.ancho >= 100) {
+            <text [attr.x]="hueco.x + hueco.ancho / 2" y="108" text-anchor="middle" class="gap-label">Sin lecturas</text>
+            <text [attr.x]="hueco.x + hueco.ancho / 2" y="126" text-anchor="middle" class="gap-label">{{ numero(hueco.segundos) }} s</text>
+          }
+        }
+        @if (resumen.puntos.length) {
+          <text x="12" y="16">cm</text>
+          <line x1="58" y1="30" x2="680" y2="30" class="grid" /><line x1="58" y1="125" x2="680" y2="125" class="grid" /><line x1="58" y1="220" x2="680" y2="220" class="grid" />
+          <text x="50" y="35" text-anchor="end">{{ numero(grafico.maximo) }}</text><text x="50" y="130" text-anchor="end">{{ numero((grafico.minimo + grafico.maximo) / 2) }}</text><text x="50" y="225" text-anchor="end">{{ numero(grafico.minimo) }}</text>
+        }
+        @for (marca of marcasPostura; track marca.id) {
+          <line [attr.x1]="marca.x" y1="30" [attr.x2]="marca.x" y2="220" class="posture-marker"><title>Pérdida de postura · Serie {{ marca.serie }} · {{ fecha(grafico.inicio + marca.segundos * 1000) }}</title></line>
+          <path [attr.d]="'M' + (marca.x - 5) + ',20 L' + (marca.x + 5) + ',20 L' + marca.x + ',28 Z'" class="posture-symbol" />
+        }
+        @for (trazo of grafico.trazos; track $index) { <path [attr.d]="trazo" class="trace" /> }
+        @for (p of grafico.marcas; track $index) { <circle [attr.cx]="p.x" [attr.cy]="p.y" r="4" class="dot"><title>{{ numero(p.valor) }} cm · {{ numero(p.segundos) }} s</title></circle> }
+        <text x="58" y="245">0 s</text><text x="680" y="245" text-anchor="end">{{ numero(grafico.duracion) }} s</text>
+        <text x="369" y="272" text-anchor="middle">Tiempo desde el inicio del registro mostrado</text>
+      </svg>
+      <p class="caption">Inicio del eje: {{ fecha(grafico.inicio) }}. Actualizado a las {{ actualizadaEn }}. Las marcas de postura son eventos; no representan centímetros.</p>
+      @if (huecos.length) {
+        <section class="gap-summary" aria-label="Explicación de los intervalos sin lecturas">
+          <h3>{{ huecos.length }} {{ huecos.length === 1 ? 'intervalo sin lecturas' : 'intervalos sin lecturas' }}</h3>
+          <p>Las franjas sombreadas muestran dónde se interrumpe el registro. Pueden incluir descanso, espera de postura o falta de datos. La duración indicada es el intervalo entre registros, no un tiempo de descanso confirmado.</p>
+          <div class="gap-cards">
+            @for (hueco of huecos.slice(0, 3); track hueco.inicio) {
+              <div class="gap-card"><span class="gap-badge">{{ hueco.numero }}</span><div><strong>Sin lecturas · {{ numero(hueco.segundos) }} s</strong><span>Del segundo {{ numero(hueco.desde) }} al {{ numero(hueco.hasta) }}</span>
+                @if (hueco.perdidas) { <span class="gap-event">{{ hueco.perdidas }} {{ hueco.perdidas === 1 ? 'pérdida de postura registrada' : 'pérdidas de postura registradas' }} en este intervalo</span> }
+              </div></div>
+            }
+          </div>
+          <details><summary>Ver horarios de todos los intervalos ({{ huecos.length }})</summary>
+            <div class="table-scroll"><table><thead><tr><th>Intervalo</th><th>Desde</th><th>Hasta</th><th>Tiempo</th></tr></thead><tbody>
+              @for (hueco of huecos; track hueco.inicio) { <tr><td>{{ hueco.numero }}</td><td>{{ fecha(hueco.inicio) }}</td><td>{{ fecha(hueco.fin) }}</td><td>{{ numero(hueco.segundos) }} s</td></tr> }
+            </tbody></table></div>
+          </details>
+        </section>
+      }
+    }
+    @if (marcasPostura.length) {
+      <details><summary>Ver pérdidas de postura ({{ marcasPostura.length }})</summary>
+        <div class="table-scroll"><table><thead><tr><th>Evento</th><th>Hora</th><th>Serie</th></tr></thead><tbody>
+          @for (marca of marcasPostura; track marca.id; let i = $index) { <tr><td>{{ i + 1 }}</td><td>{{ fecha(grafico.inicio + marca.segundos * 1000) }}</td><td>{{ marca.serie }}</td></tr> }
+        </tbody></table></div>
+      </details>
+    }
+    @if (resumen.puntos.length) {
+      <details><summary>Ver los valores de distancia</summary><div class="table-scroll"><table><caption>Distancia por fecha y hora</caption><thead><tr><th>Fecha y hora</th><th>Distancia (cm)</th></tr></thead><tbody>
+        @for (fila of filas; track fila.id) { <tr><td>{{ fecha(fila.tiempo) }}</td><td>{{ numero(fila.valor) }}</td></tr> }
+      </tbody></table></div>
+        <div class="pagination"><button type="button" [disabled]="pagina === 0" (click)="pagina = pagina - 1">Anterior</button><span>Página {{ pagina + 1 }} de {{ paginas }}</span><button type="button" [disabled]="pagina + 1 >= paginas" (click)="pagina = pagina + 1">Siguiente</button></div>
+      </details>
+    }
+    @if (resumen.descartadas) { <p>{{ resumen.descartadas }} muestras omitidas por falta de confirmación de postura/fase, valor o fecha inválidos.</p> }
+  }
+  @if (historicas) { <p>{{ historicas }} muestras históricas sin verificación de postura ni fase de trabajo.</p> }
+  <aside><strong>Registro descriptivo en centímetros.</strong> La distancia puede cambiar con el movimiento del tronco; no equivale a rango articular en grados ni mide simetría. Mantén la colocación y referencia acordadas con el kinesiólogo. Los tiempos del visor se registran en el servidor; la Raspberry debe tener su reloj sincronizado.</aside>
+</section>

@@ -1,0 +1,98 @@
+RehabVR v17 — Ultrasónico del ejercicio 2 sin límites todavía definidos
+27 de noviembre de 2026
+
+CAMBIO QUE RESUELVE EL ERROR DEL SQL 18
+Se confirmó que el ejercicio 2 utiliza un solo sensor ultrasónico, el mismo
+hardware del ejercicio 1, colocado en el antebrazo. Su lectura sigue siendo
+una distancia en cm. No se sustituye por una IMU ni se interpreta como grados.
+
+El SQL 18 anterior exigía ubicación, mínimo y máximo y se detenía al encontrar
+NULL. SQL 20 permite registrar el sensor en Antebrazo con ambos límites
+pendientes. Las lecturas se guardan con in_range=NULL (sin evaluar rango).
+Esto no convierte una lectura en correcta o incorrecta y no inventa límites.
+
+PASOS PARA ACTUALIZAR DESDE V16
+1. Instalar RehabVR-tablet-v17.apk. Tiene la misma firma de desarrollo y versión
+   Android 1.0.17. Es importante actualizar para distinguir NULL de falso.
+2. Si SQL 16 ya terminó correctamente, ejecutar directamente el archivo
+   supabase/20_ultrasonico_antebrazo_sin_limites.sql en SQL Editor de Supabase.
+   Para este registro, usar SQL 20 EN LUGAR del SQL 18 que produjo el error.
+   No necesitas repetir SQL 19 ni crear otro proyecto Supabase.
+3. SQL 20 muestra el UUID del sensor, ejercicio, ubicación y unidad. Si no había
+   sensor cm, crea uno en Antebrazo sin límites. Si ya había exactamente uno,
+   conserva sus datos: revisa la ubicación y los límites que muestre la salida.
+   Si hay varios, se detiene; no elige uno ni reemplaza registros por su cuenta.
+4. Continuar con la Raspberry v16 ya entregada. El código Python de este
+   paquete es el mismo y acepta los límites pendientes; no cambia el firmware
+   del Arduino ni la frecuencia nominal de 1 Hz.
+
+Desde la carpeta raspberry, con el entorno Python activado:
+  python raspberry_sensor.py listar-ejercicios
+  python raspberry_sensor.py listar-sensores --ejercicio-id UUID_DEL_EJERCICIO_2
+  python raspberry_sensor.py capturar-auto
+
+El modo por defecto corresponde a Estabilización escapular. Con cuenta de
+kinesiólogo autorizado agregar --paciente-id UUID_DEL_PACIENTE. Si hay más de
+un sensor cm, agregar --sensor-id UUID_DEL_SENSOR. Nunca reutilizar en el
+segundo ejercicio el UUID lógico del sensor del primero.
+
+La Raspberry sigue esperando la sesión correcta y el protocolo/pulso del
+visor. Los límites pendientes NO omiten la validación de sesión, paciente,
+ejercicio, sensor, timestamp, postura/fase VR o permisos de acceso.
+Una muestra aún sin confirmación de captura VR no se representa como captura
+válida por el hecho de no tener rango: capture_validated e in_range son campos
+distintos. La cola local mantiene las identidades originales al reenviar.
+
+SI TODAVÍA NO APLICASTE LA ENTREGA ANTERIOR
+El paquete incluye SQL 16 y sus prerrequisitos en supabase/prerrequisitos.
+Se necesita la ingesta Raspberry (SQL 10) y protocolo/ventanas VR (11/12).
+Aplicar solo lo que falte en la base existente. SQL 15 corresponde a los datos
+detallados del visor para estabilización. SQL 13 habilita eventos de postura.
+SQL 19 prepara el tercer ejercicio solo VR, independiente de este arreglo.
+El proyecto completo de Unity no está incluido: se conserva el módulo anterior
+del compañero y el parche de estabilización v14.1 entregado por separado.
+
+QUÉ MOSTRARÁ LA TABLET
+En estabilización se conservan los datos del visor y el bloque de distancia
+ultrasónica. El bloque muestra mínimos/máximos OBSERVADOS y variación, no
+límites predefinidos ni ángulos. Si falta evaluación de rango, lo indica.
+El PDF también distingue lecturas sin evaluar. Una lectura NULL no genera
+la alerta de "fuera de rango"; los estados/errores reales del visor siguen
+siendo datos diferentes y se consultan por la misma sesión.
+
+La ubicación de antebrazo se registra como configuración. Todavía corresponde
+validar la fijación, hacia qué referencia apunta el ultrasónico y la utilidad
+de su señal en el montaje real. Una única distancia no mide por sí sola el
+ángulo del brazo ni registra independientemente la escápula de la ilustración.
+El sistema no genera una evaluación escapular a partir de un sensor ausente.
+
+QUÉ CAMBIA EN LA BASE
+SQL 20 permite que min_value/max_value sean ambos NULL solamente para sensores
+con unidad cm. Un solo límite NULL se rechaza. Otros tipos siguen necesitando
+sus límites. Los rangos configurados, especialmente los del ejercicio 1, se
+conservan. Si luego se definen límites reales, las siguientes lecturas podrán
+clasificarse. Un pulso VR tardío no reclasifica el rango de muestras históricas.
+El SQL se puede repetir sin duplicar el sensor. No elimina sensores para hacer
+espacio y respeta el máximo de tres sensores por ejercicio del esquema.
+No modifica RLS ni convierte la clave pública en una cuenta autorizada.
+
+Las lecturas del ejercicio 2 siguen en estabilizacion_sensor_readings y las
+del primero en protraccion_sensor_readings. sensor_readings se mantiene como
+entrada compatible; la tablet no suma la copia y el original. El tercer
+ejercicio sigue exclusivamente VR, inactivo hasta integrar su módulo Unity.
+
+ARCHIVOS
+- RehabVR-tablet-v17.apk: actualización de tablet.
+- app-vr-iot-supabase/: proyecto para VS Code/Android Studio.
+- raspberry/: el Python v16 compatible, configuración pública y pruebas.
+- supabase/20_ultrasonico_antebrazo_sin_limites.sql: SQL nuevo para este caso.
+- supabase/17_verificar_separacion.sql: consulta opcional para comprobar datos.
+- qa/: comprobaciones SQL locales con datos ficticios.
+- PARA_UNITY_EJERCICIO_3.txt: pendiente de integración del ejercicio 3.
+- VERIFICACION_ENTREGA.txt: compilaciones y pruebas realizadas.
+
+No se ejecutó SQL en tu Supabase ni se probó hardware físico desde esta entrega.
+Para recompilar: npm ci, npm run build, npx cap sync android; abrir android en
+Android Studio con SDK local y JDK 21. No se incluyen dependencias, cachés,
+contraseñas, claves de firma ni colas de sesiones. Se incluyen los nueve videos
+anteriores; los de banda no se muestran en el nuevo ejercicio 3.

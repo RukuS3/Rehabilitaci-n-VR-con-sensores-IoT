@@ -1,0 +1,172 @@
+<ion-content class="assign-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+  @else if (errorCarga) { <div class="data-load-error" role="alert"><p>{{ errorCarga }}</p><button type="button" (click)="recargar()">Reintentar</button></div> }
+  @else {
+
+  <div class="assign-container">
+
+    <div class="page-header">
+      <button
+      type="button"
+      class="back-button"
+      (click)="volver()"
+      [disabled]="guardando"
+      aria-label="Volver al perfil del paciente"
+      >
+        <span class="back-arrow" aria-hidden="true"></span>
+      </button>
+
+      <div>
+        <h2>Asignar Ejercicio</h2>
+        <p>Asigna ejercicios y sesiones específicas a un paciente.</p>
+      </div>
+    </div>
+
+    <section class="form-card">
+      <div class="form-title">
+        <span class="subtitle">Plan terapéutico</span>
+        <h1>Nueva asignación</h1>
+      </div>
+
+      <p>Configura el tratamiento de este paciente. Los cambios no afectan a otras asignaciones.</p>
+      <fieldset [disabled]="guardando" style="border: 0; padding: 0; min-width: 0">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Paciente</label>
+
+          <select name="pacienteId" [(ngModel)]="asignacion.pacienteId">
+            <option [ngValue]="null">Seleccionar paciente</option>
+
+            @for (paciente of pacientes; track paciente.id) {
+              <option [ngValue]="paciente.id">
+                {{ paciente.nombre }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Ejercicio</label>
+
+          <select name="ejercicioId" [(ngModel)]="asignacion.ejercicioId">
+            <option [ngValue]="null">Seleccionar ejercicio</option>
+
+            @for (ejercicio of ejercicios; track ejercicio.id) {
+              <option [ngValue]="ejercicio.id">
+                {{ ejercicio.nombre }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Sesiones de ejercicio asignadas</label>
+
+          <input
+            type="number"
+            aria-describedby="sesiones-ayuda"
+            name="sesionesAsignadas"
+            min="1"
+            [(ngModel)]="asignacion.sesionesAsignadas"
+            placeholder="Ej: 5"
+          />
+        </div>
+
+        <div class="form-group"><label for="series">Series</label><input id="series" name="series" type="number" min="1" step="1" [(ngModel)]="asignacion.series" placeholder="Ingresa las series" /></div>
+        <div class="form-group"><label for="repeticiones">Repeticiones</label><input id="repeticiones" name="repeticiones" type="number" min="1" step="1" [(ngModel)]="asignacion.repeticiones" placeholder="Ingresa las repeticiones" /></div>
+        <div class="form-group"><label for="duracion">Segundos por repetición</label><input id="duracion" name="duracion" type="number" min="1" step="1" [(ngModel)]="asignacion.duracion" placeholder="Ingresa la duración" /></div>
+        <div class="form-group"><label for="descanso">Descanso entre series (segundos)</label><input id="descanso" name="descanso" type="number" min="0" step="1" [(ngModel)]="asignacion.descanso" placeholder="0 si no corresponde" /></div>
+
+        <div class="form-group">
+          <label>Frecuencia semanal</label>
+
+          <select name="frecuencia" [(ngModel)]="asignacion.frecuencia">
+            <option value="">Seleccionar frecuencia</option>
+            <option value="1 vez por semana">1 vez por semana</option>
+            <option value="2 veces por semana">2 veces por semana</option>
+            <option value="3 veces por semana">3 veces por semana</option>
+            <option value="Todos los días">Todos los días</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Fecha de inicio</label>
+
+          <input
+            type="date"
+            name="fechaInicio"
+            [(ngModel)]="asignacion.fechaInicio"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Estado</label>
+
+          <select name="estado" [(ngModel)]="asignacion.estado">
+            <option value="Activo">Activo</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Completado">Completado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group full">
+        <label>Observación médica</label>
+
+        <textarea
+          name="observacion"
+          [(ngModel)]="asignacion.observacion"
+          placeholder="Ej: Realizar con velocidad controlada y evitar compensación del hombro."
+        ></textarea>
+      </div>
+
+      <div class="preview-card">
+        <h3>Resumen de asignación</h3>
+
+        <div class="preview-grid">
+          <div>
+            <span>Paciente</span>
+            <strong>{{ obtenerNombrePaciente() }}</strong>
+          </div>
+
+          <div>
+            <span>Ejercicio</span>
+            <strong>{{ obtenerNombreEjercicio() }}</strong>
+          </div>
+
+          <div>
+            <span>Sesiones</span>
+            <strong>{{ asignacion.sesionesAsignadas || 0 }}</strong>
+          </div>
+          <div><span>Tratamiento individual</span><strong>{{ asignacion.series ?? '—' }} series · {{ asignacion.repeticiones ?? '—' }} repeticiones · {{ asignacion.duracion ?? '—' }} seg · {{ asignacion.descanso ?? '—' }} seg de descanso</strong></div>
+
+          <div>
+            <span>Frecuencia</span>
+            <strong>{{ asignacion.frecuencia || 'Sin definir' }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="volver()"
+        >
+          Cancelar
+        </button>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="guardarAsignacion()"
+        >
+          {{ guardando ? 'Guardando…' : 'Asignar ejercicio' }}
+        </button>
+      </div>
+      </fieldset>
+    </section>
+
+  </div>
+  }
+</ion-content>

@@ -1,0 +1,14 @@
+@use '../styles/actions';
+
+    :host { display: block; margin: 18px 0; }
+    .history { padding: 22px; border-radius: 20px; background: var(--rehab-surface); color: var(--rehab-text); }
+    h2 { margin: 0 0 8px; font-size: 21px; }
+    p { color: var(--rehab-muted); line-height: 1.6; }
+    label { display: grid; gap: 8px; margin-top: 16px; }
+    button, select { min-height: 44px; max-width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--rehab-border); background: var(--rehab-surface-soft-f8f8fb); color: var(--rehab-text); }
+    button { cursor: pointer; }
+    button:disabled { opacity: .5; }
+    [role=alert] { color: var(--rehab-danger-b42318); }
+  
+button { @include actions.primary; }
+select { width: 100%; min-width: 0; }

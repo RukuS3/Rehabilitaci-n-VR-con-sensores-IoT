@@ -1,0 +1,154 @@
+<ion-content class="sessions-vr-page">
+  <div class="sessions-vr-container">
+
+<header class="sessions-header">
+  <div>
+    <span class="eyebrow">Monitoreo remoto</span>
+    <h1>Sesiones VR</h1>
+    <p>
+      Revisa las sesiones registradas desde las experiencias de rehabilitación.
+    </p>
+  </div>
+
+  <div class="sessions-count">
+    <strong>{{ sesionesFiltradas.length }}</strong>
+    <span>visibles</span>
+  </div>
+</header>
+
+<section class="filters-card">
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+
+    <input
+      type="text"
+      placeholder="Buscar por paciente o ejercicio..."
+      [(ngModel)]="textoBusqueda"
+    />
+  </div>
+
+  <div class="filters-grid">
+    <label class="select-field">
+      <span>Paciente</span>
+
+      <select [(ngModel)]="pacienteSeleccionado">
+        <option value="todos">Todos los pacientes</option>
+
+        @for (paciente of pacientes; track paciente.id) {
+          <option [value]="paciente.id">
+            {{ paciente.nombre }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label class="select-field">
+      <span>Estado</span>
+
+      <select [(ngModel)]="filtroEstado">
+        <option value="Todas">Todas las sesiones</option>
+        <option value="Completadas">Completadas</option>
+        <option value="Con observación">Con observación</option>
+      </select>
+    </label>
+
+    @if (hayFiltrosActivos) {
+      <button class="clear-filters-button" (click)="limpiarFiltros()">
+        Limpiar filtros
+      </button>
+    }
+  </div>
+</section>
+
+<section class="session-summary-grid">
+  <article class="summary-card">
+    <span>Total registradas</span>
+    <strong>{{ sesiones.length }}</strong>
+  </article>
+
+  <article class="summary-card success">
+    <span>Completadas</span>
+    <strong>{{ totalCompletadas }}</strong>
+  </article>
+
+  <article class="summary-card warning">
+    <span>Con observación</span>
+    <strong>{{ totalConObservacion }}</strong>
+  </article>
+</section>
+
+<section class="sessions-list">
+  @if (sesionesFiltradas.length > 0) {
+    @for (sesion of sesionesFiltradas; track sesion.id) {
+      <button
+        class="session-card"
+        [routerLink]="['/perfil-paciente']"
+        [queryParams]="{ id: sesion.pacienteId }"
+      >
+        <div class="session-card-header">
+          <div class="patient-identity">
+            <div class="avatar">{{ sesion.pacienteIniciales }}</div>
+
+            <div>
+              <strong>{{ sesion.pacienteNombre }}</strong>
+              <span>{{ sesion.fechaTexto }}</span>
+            </div>
+          </div>
+
+          <span
+            class="status"
+            [class.good]="sesion.estadoVisual === 'good'"
+            [class.alert]="sesion.estadoVisual === 'alert'"
+          >
+            {{ sesion.etiqueta }}
+          </span>
+        </div>
+
+        <div class="exercise-name">
+          <span>Ejercicio realizado</span>
+          <strong>{{ sesion.ejercicio.nombre }}</strong>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span>ROM</span>
+            <strong>{{ sesion.rom }}°</strong>
+          </div>
+
+          <div class="metric">
+            <span>Precisión</span>
+            <strong>{{ sesion.precision }}%</strong>
+          </div>
+
+          <div class="metric">
+            <span>Simetría</span>
+            <strong>{{ sesion.simetria }}%</strong>
+          </div>
+
+          <div class="metric">
+            <span>Errores</span>
+            <strong>{{ sesion.errores }}</strong>
+          </div>
+        </div>
+
+        <div class="session-card-footer">
+          <span>Duración: {{ sesion.duracionMin }} min</span>
+          <span class="profile-link">Ver perfil clínico ›</span>
+        </div>
+      </button>
+    }
+  } @else {
+    <div class="empty-sessions">
+      <span>🎮</span>
+      <strong>No se encontraron sesiones</strong>
+      <p>
+        Cambia los filtros o espera a que se registren nuevas sesiones VR.
+      </p>
+    </div>
+  }
+</section>
+
+  </div>
+</ion-content>
+
+<app-nav-medico></app-nav-medico>

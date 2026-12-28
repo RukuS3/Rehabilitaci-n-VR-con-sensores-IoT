@@ -1,0 +1,326 @@
+<ion-menu
+  menuId="doctor-menu"
+  contentId="doctor-main-content"
+  side="start"
+  type="overlay"
+>
+  <ion-header>
+    <ion-toolbar>
+      <div class="menu-logo">
+        <div class="logo-icon">VR</div>
+        <span>RehabVR</span>
+      </div>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+      <ion-list class="menu-list">
+    <ion-menu-toggle menu="doctor-menu" [autoHide]="false"><ion-item
+      lines="none"
+      routerLink="/home-medico"
+      routerLinkActive="menu-active"
+      routerDirection="root"
+    >
+      <span class="menu-icon">
+        <ion-icon name="home-outline"></ion-icon>
+      </span>
+      <span>Panel</span>
+    </ion-item></ion-menu-toggle>
+
+    <ion-menu-toggle menu="doctor-menu" [autoHide]="false"><ion-item
+      lines="none"
+      routerLink="/pacientes"
+      routerLinkActive="menu-active"
+      routerDirection="root"
+    >
+      <span class="menu-icon">
+        <ion-icon name="people-outline"></ion-icon>
+      </span>
+      <span>Pacientes</span>
+    </ion-item></ion-menu-toggle>
+
+    <ion-menu-toggle menu="doctor-menu" [autoHide]="false"><ion-item
+      lines="none"
+      routerLink="/ejercicios"
+      routerLinkActive="menu-active"
+      routerDirection="root"
+    >
+      <span class="menu-icon">
+        <ion-icon name="barbell-outline"></ion-icon>
+      </span>
+      <span>Ejercicios</span>
+    </ion-item></ion-menu-toggle>
+
+    @if (medico?.role === 'admin') {
+    <ion-menu-toggle menu="doctor-menu" [autoHide]="false"><ion-item
+      lines="none"
+      routerLink="/crear-ejercicio"
+      routerLinkActive="menu-active"
+      routerDirection="root"
+    >
+      <span class="menu-icon">
+        <ion-icon name="add-circle-outline"></ion-icon>
+      </span>
+      <span>Crear Ejercicio</span>
+    </ion-item></ion-menu-toggle>
+    }
+
+    <ion-menu-toggle menu="doctor-menu" [autoHide]="false"><ion-item
+      lines="none"
+      routerLink="/reportes"
+      routerLinkActive="menu-active"
+      routerDirection="root"
+    >
+      <span class="menu-icon">
+        <ion-icon name="analytics-outline"></ion-icon>
+      </span>
+      <span>Informes</span>
+    </ion-item></ion-menu-toggle>
+
+
+
+    <ion-menu-toggle menu="doctor-menu" [autoHide]="false"><ion-item
+      lines="none"
+      routerLink="/perfil-medico"
+      routerLinkActive="menu-active"
+      routerDirection="root"
+    >
+      <span class="menu-icon">
+        <ion-icon name="medkit-outline"></ion-icon>
+      </span>
+      <span>Mi perfil</span>
+    </ion-item></ion-menu-toggle>
+
+    <ion-item
+      lines="none"
+      button
+      [disabled]="cerrandoSesion"
+      (click)="cerrarSesion()"
+    >
+      <span class="menu-icon logout-icon">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </span>
+    <span>{{ cerrandoSesion ? 'Cerrando sesión…' : 'Cerrar sesión' }}</span>
+  </ion-item>
+  @if (errorCierre) { <p class="logout-error" role="alert">{{ errorCierre }}</p> }
+</ion-list>
+  </ion-content>
+</ion-menu>
+
+<ion-content id="doctor-main-content" class="dashboard-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+  @else if (errorCarga) { <div class="data-load-error" role="alert"><p>{{ errorCarga }}</p><button type="button" (click)="recargar()">Reintentar</button></div> }
+  @else {
+
+  <div class="dashboard-container">
+
+    <div class="dashboard-header">
+      <div class="dashboard-left">
+        <ion-menu-button menu="doctor-menu"></ion-menu-button>
+
+        <div>
+          <h2>Panel profesional</h2>
+          <p>Resumen general de rehabilitación</p>
+        </div>
+      </div>
+
+      <div class="dashboard-date">Hoy</div>
+    </div>
+
+    <section class="welcome-card">
+      <div>
+        <span class="subtitle">Panel médico</span>
+        <h1>
+          {{ saludoMedico }}
+        </h1>
+        <p>
+          Revisa el desempeño de tus pacientes y sus sesiones de rehabilitación.
+        </p>
+      </div>
+    </section>
+
+    <section class="quick-actions-grid">
+    <a class="quick-action-card" routerLink="/pacientes">
+      <span class="quick-action-icon">
+        <ion-icon name="people-outline"></ion-icon>
+      </span>
+
+      <div>
+        <strong>Pacientes</strong>
+        <p>Ver perfiles clínicos</p>
+      </div>
+
+      <span class="quick-action-arrow">›</span>
+    </a>
+
+    <a class="quick-action-card" routerLink="/ejercicios">
+      <span class="quick-action-icon">
+        <ion-icon name="barbell-outline"></ion-icon>
+      </span>
+
+      <div>
+        <strong>Ejercicios</strong>
+        <p>Gestionar rutinas</p>
+      </div>
+
+      <span class="quick-action-arrow">›</span>
+    </a>
+
+    <a class="quick-action-card" routerLink="/reportes">
+      <span class="quick-action-icon">
+        <ion-icon name="analytics-outline"></ion-icon>
+      </span>
+
+      <div>
+        <strong>Informes</strong>
+        <p>Revisar indicadores</p>
+      </div>
+
+      <span class="quick-action-arrow">›</span>
+    </a>
+  </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Pacientes activos</span>
+        <h2>{{ pacientesActivos }}</h2>
+        <p>Pacientes registrados</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Sesiones realizadas</span>
+        <h2>{{ sesionesRealizadas }}</h2>
+        <p>Sesiones VR registradas</p>
+      </article>
+
+      <article class="stat-card">
+        <span>ROM promedio</span>
+        <h2>{{ romPromedio ? romPromedio + '°' : '--' }}</h2>
+        <p>Rango articular</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Precisión media</span>
+        <h2>{{ precisionPromedio ? precisionPromedio + '%' : '--' }}</h2>
+        <p>Calidad del ejercicio</p>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel-card">
+        <div class="panel-header">
+          <h3>{{ tituloGrafico }}</h3>
+          <span>ROM por sesión</span>
+        </div>
+
+        @if (puntosRom.length > 0) {
+          <div class="fake-chart">
+            @for (punto of puntosRom; track punto.id) {
+              <div [style.height.%]="punto.altura"></div>
+            }
+          </div>
+
+          <div class="chart-labels">
+            @for (punto of puntosRom; track punto.id) {
+              <span>{{ punto.label }}</span>
+            }
+          </div>
+        } @else {
+          <p>Aún no hay sesiones registradas para mostrar evolución de ROM.</p>
+        }
+      </article>
+
+      <article class="panel-card recent-patients-card">
+        <div class="panel-header">
+          <h3>Pacientes recientes</h3>
+          <span>Últimos registros</span>
+        </div>
+
+        @for (paciente of pacientesRecientes; track paciente.id) {
+          <div
+            class="patient-item"
+            [routerLink]="['/perfil-paciente']"
+            [queryParams]="{ id: paciente.id }"
+          >
+            <div class="avatar">{{ paciente.iniciales }}</div>
+
+            <div>
+              <strong>{{ paciente.nombre }}</strong>
+              <p>{{ paciente.detalle }}</p>
+              <span>{{ paciente.ultimaSesionTexto }}</span>
+            </div>
+
+            <span
+              class="status"
+              [class.good]="paciente.estado === 'good'"
+              [class.medium]="paciente.estado === 'medium'"
+              [class.alert]="paciente.estado === 'alert'"
+            >
+              {{ paciente.etiqueta }}
+            </span>
+          </div>
+        }
+      </article>
+    </section>
+
+    <section class="panel-card clinical-alerts-card">
+      <div class="alerts-dashboard-header">
+        <div>
+          <span class="subtitle">Seguimiento clínico</span>
+          <h3>Alertas recientes</h3>
+          <p>Indicadores detectados en las últimas sesiones VR e IoT.</p>
+        </div>
+
+        <span class="alerts-count">
+          {{ cantidadAlertas }} alerta{{ cantidadAlertas === 1 ? '' : 's' }}
+        </span>
+      </div>
+
+      @if (alertasRecientes.length > 0) {
+        <div class="alerts-dashboard-list">
+          @for (alerta of alertasRecientes; track alerta.id) {
+            <button
+              class="clinical-alert-item"
+              [class.alert-card-critical]="alerta.tipo === 'alert'"
+              [class.alert-card-medium]="alerta.tipo === 'medium'"
+              [routerLink]="['/perfil-paciente']"
+              [queryParams]="{ id: alerta.pacienteId }"
+            >
+              <div
+                class="clinical-alert-icon"
+                [class.alert-icon-critical]="alerta.tipo === 'alert'"
+                [class.alert-icon-medium]="alerta.tipo === 'medium'"
+              >
+                {{ alerta.tipo === 'alert' ? '!' : 'i' }}
+              </div>
+
+              <div class="clinical-alert-content">
+                <strong>{{ alerta.titulo }}</strong>
+                <p>{{ alerta.paciente }} · {{ alerta.descripcion }}</p>
+              </div>
+
+              <span class="clinical-alert-date">
+                {{ alerta.fechaTexto }}
+              </span>
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="empty-alerts">
+          <span>✓</span>
+
+          <div>
+            <strong>Sin alertas clínicas recientes</strong>
+            <p>
+              Las últimas sesiones registradas no presentan indicadores críticos.
+            </p>
+          </div>
+        </div>
+      }
+    </section>
+
+  </div>
+  }
+</ion-content>
+
+<app-nav-medico></app-nav-medico>

@@ -1,0 +1,64 @@
+<ion-content class="auth-page">
+  <div class="background-shape shape-one"></div>
+  <div class="background-shape shape-two"></div>
+
+  <main class="auth-card register-card">
+    <div class="brand">
+      <div class="brand-icon">VR</div>
+      <h1>RehabVR</h1>
+    </div>
+
+<h2>Activar cuenta</h2>
+
+<p>
+  Tu médico debe haber creado previamente tu ficha clínica.
+  Ingresa tus datos para activar tu acceso a RehabVR.
+</p>
+
+<ion-item lines="none" class="input-box">
+  <ion-input
+    type="text"
+    label="RUT o correo registrado"
+    labelPlacement="floating"
+  ></ion-input>
+</ion-item>
+
+<ion-item lines="none" class="input-box">
+  <ion-input
+    type="text"
+    label="Código de activación"
+    labelPlacement="floating"
+  ></ion-input>
+</ion-item>
+
+<ion-item lines="none" class="input-box">
+  <ion-input
+    type="password"
+    label="Nueva contraseña"
+    labelPlacement="floating"
+  ></ion-input>
+</ion-item>
+
+<ion-item lines="none" class="input-box">
+  <ion-input
+    type="password"
+    label="Confirmar nueva contraseña"
+    labelPlacement="floating"
+  ></ion-input>
+</ion-item>
+
+<ion-button expand="block" routerLink="/login-paciente">
+  Activar mi cuenta
+</ion-button>
+
+<div class="register-link">
+  ¿Ya activaste tu cuenta?
+  <a routerLink="/login-paciente">Iniciar sesión</a>
+</div>
+
+<ion-button fill="clear" routerLink="/">
+  Volver al inicio
+</ion-button>
+
+  </main>
+</ion-content>

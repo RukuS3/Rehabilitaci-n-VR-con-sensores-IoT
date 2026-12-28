@@ -1,0 +1,74 @@
+<ion-content class="reports-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+
+  <main class="reports-container">
+    <header class="reports-toolbar"><div><span class="eyebrow">Seguimiento del paciente</span><h1>Reportes de ejercicio</h1><p>Mediciones y estados registrados por el visor y los sensores en cada sesión.</p></div></header>
+    <section class="report-filters">
+      <label>Paciente<select [(ngModel)]="pacienteSeleccionado" (ngModelChange)="ejercicioSeleccionado = ''; actualizarReporte()" [disabled]="exportando">
+        @for (p of pacientes; track p.id) { <option [value]="p.id">{{ p.nombre }}</option> }
+      </select></label>
+      <label>Ejercicio<select [(ngModel)]="ejercicioSeleccionado" (ngModelChange)="actualizarReporte()" [disabled]="cargando || exportando">
+        <option value="">Todos los ejercicios</option>@for (e of ejercicios; track e.id) { <option [value]="e.id">{{ e.nombre }}</option> }
+      </select></label>
+      <label>Período<select [(ngModel)]="periodo" (ngModelChange)="actualizarReporte()" [disabled]="exportando"><option [ngValue]="7">Últimos 7 días</option><option [ngValue]="30">Últimos 30 días</option><option [ngValue]="90">Últimos 90 días</option><option [ngValue]="0">Todas las fechas</option></select></label>
+      <button class="report-refresh" type="button" (click)="actualizarReporte()" [disabled]="cargando || exportando">Actualizar informe</button>
+    </section>
+    @if (error) { <p role="alert">{{ error }}</p> }
+    @if (cargando) { <p>Cargando el informe…</p> }
+    @else if (!error && paciente) {
+      <section class="report-card"><h2>{{ paciente.nombre }}</h2>
+        <p>Plan completo: <strong>{{ completadas }} / {{ sinMeta ? 'meta incompleta' : asignadas }}</strong> sesiones de ejercicio completadas. Las citas con el kinesiólogo se cuentan aparte.</p>
+        <p>{{ sesiones.length }} sesiones encontradas en el período, consultando las 100 más recientes del paciente. Incluye sesiones activas y canceladas; solo las completadas cuentan para el plan.</p>
+      </section>
+      @if (sesiones.length) {
+        <section class="report-card"><label>Sesión que se muestra y exporta<select [(ngModel)]="sesionId" (ngModelChange)="cambiarSesion()" [disabled]="exportando">
+          @for (s of sesiones; track s.id) { <option [value]="s.id">{{ fecha(s.iniciadaEn) }} · {{ s.ejercicio }} · {{ s.estado }}</option> }
+        </select></label></section>
+        @if (seleccionada; as s) {
+          @if (esSesionElevacion(s)) {
+            <app-elevacion-frontal [sesionId]="s.id" [ejercicioId]="s.ejercicioId" [actualizacion]="revisionDatos" (datosCargados)="recibirElevacion($event)" />
+          } @else if (esEstabilizacion(s.ejercicio)) {
+            <app-lecturas-estabilizacion [sesionId]="s.id" [ejercicioId]="s.ejercicioId" [actualizacion]="revisionDatos" (datosCargados)="recibirEstabilizacion($event)" />
+          } @else {
+            <app-lecturas-distancia [sesionId]="s.id" [ejercicioId]="s.ejercicioId" [actualizacion]="revisionDatos" (datosCargados)="recibirDatos($event)" />
+          }
+        }
+      } @else { <p>Todavía no hay sesiones en este período.</p> }
+      <section class="report-card"><h2>Comparación entre sesiones</h2>
+        @if (ejercicioSoloVr) {
+          <p>Hasta 10 sesiones recientes. Solo se comparan las sesiones de elevación posteriores a su habilitación. Una mayor elevación no equivale por sí sola a recuperación clínica.</p>
+          @if(cargandoTendencia){<app-estado-carga mensaje="Comparando sesiones de elevación…"/>}
+          @if(errorTendencia){<p role="alert">{{errorTendencia}}</p>}
+          @for(r of tendenciaElevacion;track r.sesionId){<article class="report-card"><h3>{{fecha(r.fecha)}} · {{r.estado}}</h3><p>Máxima estimada izquierda / derecha: {{numero(r.resumen.izquierda)}} / {{numero(r.resumen.derecha)}} grados.</p><p>Repeticiones registradas: {{numero(r.resumen.repeticiones)}} · {{r.resumen.periodic.length}} muestras periódicas de trabajo · {{r.resumen.sinEvaluar}} sin evaluar.</p></article>}
+          @if(!cargandoTendencia&&!errorTendencia&&!tendenciaElevacion.length){<p>Sin sesiones nuevas para comparar en este período.</p>}
+        } @else if (ejercicioEstabilizacion) {
+          <p>Hasta 10 sesiones del ejercicio. Compara el mismo origen del ángulo y brazo. La elevación máxima describe lo registrado y no equivale a recuperación clínica.</p>
+          @if (cargandoTendencia) { <app-estado-carga mensaje="Comparando sesiones de estabilización…" /> }
+          @if (errorTendencia) { <p role="alert">{{ errorTendencia }}</p> }
+          <div class="quad-trends">
+            @for (r of tendenciaEstabilizacion; track r.sesionId + r.fuente) {
+              <article><h3>{{ fecha(r.fecha) }} · {{ r.estado }}</h3><p>{{ nombreFuente(r.fuente) }}</p>
+                <p>Máxima izquierda: <strong>{{ numero(r.izquierda) }}{{ r.izquierda === null ? '' : '°' }}</strong> · Máxima derecha: <strong>{{ numero(r.derecha) }}{{ r.derecha === null ? '' : '°' }}</strong></p>
+                <div class="trend-track" [attr.aria-label]="'Apoyo estable: ' + numero(r.apoyo)"><div [style.width.%]="r.apoyo ?? 0"></div></div>
+                <p>Apoyo estable: {{ numero(r.apoyo) }}{{ r.apoyo === null ? '' : '%' }} · Repeticiones I / D: {{ numero(r.repsIzquierda) }} / {{ numero(r.repsDerecha) }} · {{ r.muestras }} muestras de trabajo.</p>
+                @for (d of r.distancias ?? []; track d.sensorId) {
+                  <p><strong>{{ d.nombre }}</strong> · Mínima: {{ numero(d.minimo) }} cm · Máxima: {{ numero(d.maximo) }} cm · Variación: {{ numero(d.variacion) }} cm · {{ d.muestras }} lecturas.</p>
+                }
+              </article>
+            }
+          </div>
+        } @else {
+        <p>Selecciona un ejercicio para comparar hasta sus 10 sesiones más recientes dentro del período. Cada barra muestra la variación de distancia (máxima menos mínima); una barra más alta no significa necesariamente mejor recuperación.</p>
+        @if (cargandoTendencia) { <app-estado-carga mensaje="Cargando lecturas…"></app-estado-carga> }
+        @if (errorTendencia) { <p role="alert">{{ errorTendencia }}</p> }
+        @for (r of tendencia; track r.sesionId + r.sensorId) {
+          <div class="trend-row"><span>{{ fecha(r.fecha) }} · {{ r.estado }} · sensor {{ r.sensorId.slice(0,8) }}</span><div class="trend-track"><div [style.width.%]="altura(r.recorrido)"></div></div><strong>{{ numero(r.recorrido) }}{{ r.recorrido === null ? '' : ' cm' }}</strong><small>{{ r.muestras }} muestras</small></div>
+        }
+        <p>Compara únicamente el mismo sensor, colocación y referencia. Los registros históricos sin protocolo VR se identifican como no verificados; las muestras nuevas sin postura y fase de trabajo confirmadas se excluyen del gráfico.</p>
+        }
+      </section>
+      <section class="report-card"><h2>Descargar informe</h2><p id="pdf-help">{{ ayudaExportacion }}</p><button class="report-export" type="button" aria-describedby="pdf-help" [disabled]="!puedeExportar" (click)="exportarInforme()">{{ exportando ? 'Preparando / guardando…' : 'Descargar PDF de la sesión' }}</button><p role="status">{{ mensaje }}</p><p>En Android se abrirá el selector para elegir dónde guardar el archivo.</p></section>
+    }
+  </main>
+</ion-content>
+<app-nav-medico />

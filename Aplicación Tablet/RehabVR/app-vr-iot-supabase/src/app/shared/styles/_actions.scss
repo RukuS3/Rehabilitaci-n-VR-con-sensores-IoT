@@ -1,0 +1,18 @@
+
+@mixin primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; max-width: 100%; padding: 12px 18px;
+  border: 1px solid transparent; border-radius: 12px;
+  background: #585be6; color: #fff; font: inherit; font-weight: 700;
+  text-align: center; line-height: 1.4; white-space: normal; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(88, 91, 230, .18);
+  &:hover:not(:disabled) { background: #484bc7; }
+  &:focus-visible { outline: 3px solid var(--rehab-accent-696cff); outline-offset: 3px; }
+  &:disabled { opacity: .55; cursor: default; box-shadow: none; }
+}
+@mixin secondary {
+  @include primary;
+  background: var(--rehab-primary-soft-eeeeff); color: var(--rehab-accent-696cff);
+  border-color: var(--rehab-accent-696cff); box-shadow: none;
+  &:hover:not(:disabled) { background: var(--rehab-primary-soft-e0e2ff); }
+}

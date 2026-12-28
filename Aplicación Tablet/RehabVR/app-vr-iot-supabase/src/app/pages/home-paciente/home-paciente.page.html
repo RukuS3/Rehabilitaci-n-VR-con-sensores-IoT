@@ -1,0 +1,162 @@
+<ion-content class="patient-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+  @else if (errorCarga) { <div class="data-load-error" role="alert"><p>{{ errorCarga }}</p><button type="button" (click)="recargar()">Reintentar</button></div> }
+  @else {
+
+  <div class="patient-container">
+
+    <header class="patient-toolbar">
+      <div>
+        <span class="eyebrow">Mi rehabilitación</span>
+        <h1>
+          {{ saludoPaciente }}
+        </h1>
+        <p>Revisa tu rutina, sesiones y progreso.</p>
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="patient-status">
+          <span class="status-dot"></span>
+          {{ asignacionesActivas.length > 0 ? 'Plan activo' : 'Sin plan activo' }}
+        </div>
+
+        <ion-menu-button
+          class="menu-button"
+          menu="patient-menu"
+        ></ion-menu-button>
+      </div>
+    </header>
+
+    <section class="next-session-card">
+      <div class="next-session-main">
+        <span class="session-label">Próxima sesión</span>
+        <h2>{{ proximaAsignacion?.ejercicio?.nombre || 'Sin ejercicio pendiente' }}</h2>
+        <p>
+          {{ proximaAsignacion?.ejercicio?.descripcion || 'Tu kinesiólogo todavía no ha asignado una nueva rutina.' }}
+        </p>
+
+        @if (proximaAsignacion) {
+          <div class="session-details">
+            <span>{{ proximaAsignacion.ejercicio.series }} series</span>
+            <span>{{ proximaAsignacion.ejercicio.repeticiones }} repeticiones</span>
+            <span>{{ proximaAsignacion.ejercicio.duracion }} seg/rep</span>
+          </div>
+        }
+      </div>
+
+      <div class="session-actions">
+        <button class="secondary-button" routerLink="/mis-ejercicios">
+          Ver ejercicios
+        </button>
+
+        <button class="primary-button" routerLink="/mis-sesiones">
+          Ver sesiones
+        </button>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Ejercicios activos</span>
+        <h2>{{ asignacionesActivas.length }}</h2>
+        <p>Tratamiento asignado</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Lecturas del sensor</span>
+        <button class="sensor-report-button" routerLink="/progreso-paciente">Ver gráficos</button>
+        <p>Distancia observada en centímetros</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Sesiones de ejercicio</span>
+        <h2>{{ sesionesCompletadas }} / {{ sinMeta ? 'meta incompleta' : sesionesPlanificadas }}</h2>
+        <p>Completadas</p>
+      </article>
+
+      <article class="stat-card">
+        <span>Progreso</span>
+        <h2>{{ sinMeta ? 'Meta incompleta' : progresoPlan + '%' }}</h2>
+        <p>Plan actual</p>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h3>Mis ejercicios activos</h3>
+            <p>Rutina asignada por tu kinesiólogo.</p>
+          </div>
+
+          <button class="text-button" routerLink="/mis-ejercicios">
+            Ver todos
+          </button>
+        </div>
+
+        @for (asignacion of ejerciciosActivos; track asignacion.id) {
+          <div class="exercise-item">
+            <div class="exercise-icon">{{ asignacion.ejercicio.codigo }}</div>
+
+            <div>
+              <strong>{{ asignacion.ejercicio.nombre }}</strong>
+              <p>
+                {{ asignacion.ejercicio.series }} series ·
+                {{ asignacion.ejercicio.repeticiones }} repeticiones
+              </p>
+            </div>
+
+            <span class="status good">Activo</span>
+          </div>
+        } @empty {
+          <div class="exercise-empty">
+            <div>
+              <strong>Sin ejercicios activos</strong>
+              <p>Tu próxima rutina aparecerá aquí.</p>
+            </div>
+          </div>
+        }
+      </article>
+
+      <article class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h3>Última sesión</h3>
+            <p>Resumen obtenido desde VR e IoT.</p>
+          </div>
+        </div>
+
+        <div class="last-session-grid">
+          <div>
+            <span>ROM</span>
+            <strong>{{ ultimaSesion?.rom ?? 0 }}°</strong>
+          </div>
+
+          <div>
+            <span>Simetría</span>
+            <strong>{{ ultimaSesion?.simetria ?? 0 }}%</strong>
+          </div>
+
+          <div>
+            <span>Errores</span>
+            <strong>{{ ultimaSesion?.errores ?? 0 }}</strong>
+          </div>
+
+          <div>
+            <span>Tiempo</span>
+            <strong>{{ ultimaSesion?.duracionMin ?? 0 }} min</strong>
+          </div>
+        </div>
+
+        <div class="recommendation-card">
+          <strong>Recomendación del kinesiólogo</strong>
+          <p>{{ recomendacion }}</p>
+        </div>
+      </article>
+    </section>
+
+  </div>
+  }
+</ion-content>
+
+<app-nav-paciente></app-nav-paciente>

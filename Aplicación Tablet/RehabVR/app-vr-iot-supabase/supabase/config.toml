@@ -1,0 +1,8 @@
+[functions.create-user]
+verify_jwt = true
+
+[functions.create-patient]
+verify_jwt = true
+
+[functions.activate-patient]
+verify_jwt = false

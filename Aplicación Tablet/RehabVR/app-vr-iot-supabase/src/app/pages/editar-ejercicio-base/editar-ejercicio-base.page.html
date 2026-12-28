@@ -1,0 +1,21 @@
+<ion-content class="edit-exercise-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+
+  <div class="page-container">
+    <header class="page-header"><button class="back-button" routerLink="/ejercicios" aria-label="Volver">←</button>
+      <div><span class="eyebrow">Administración del catálogo</span><h1>Editar ejercicio base</h1>
+        <p>Nombre, descripción y categoría son compartidos. Cada paciente conserva su tratamiento individual.</p></div>
+    </header>
+    @if (cargando) { <p role="status">Cargando ejercicio…</p> }
+    @if (mensajeError) { <p role="alert">{{ mensajeError }}</p> }
+    @if (disponible) {
+      <form class="form-card" (ngSubmit)="guardarCambios()">
+        <div class="form-group"><label for="nombre">Nombre</label><input id="nombre" name="nombre" required [(ngModel)]="formulario.nombre" [disabled]="guardando" /></div>
+        <div class="form-group"><label for="categoria">Categoría</label><input id="categoria" name="categoria" required [(ngModel)]="formulario.categoria" [disabled]="guardando" /></div>
+        <div class="form-group"><label for="descripcion">Descripción del ejercicio</label><textarea id="descripcion" name="descripcion" rows="5" required [(ngModel)]="formulario.descripcion" [disabled]="guardando"></textarea></div>
+        <div class="form-actions"><button type="button" class="secondary-button" routerLink="/ejercicios" [disabled]="guardando">Cancelar</button>
+          <button type="submit" class="primary-button" [disabled]="guardando">{{ guardando ? 'Guardando…' : 'Guardar ejercicio base' }}</button></div>
+      </form>
+    }
+  </div>
+</ion-content>

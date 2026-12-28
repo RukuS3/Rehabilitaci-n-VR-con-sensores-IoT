@@ -1,0 +1,7 @@
+Validación v21
+- Producción Angular: compilación correcta.
+- Android assembleRelease: correcto. APK firmada con la misma clave de desarrollo anterior.
+- 31 pruebas Angular de instrucciones, alias, guías y separación de vistas: correctas.
+- SQL21 probado en PostgreSQL embebido PGlite: RLS, dueño de sesión, separación por ejercicio, corte temporal, pauta, valores nulos/cero, límites, atomicidad, eventos únicos, reenvíos y cierre.
+- 16 pruebas del logger C# real usando dobles de Unity/red: correctas. Incluyen cola persistente, rechazo aislado, recuperación, roles, contrato de 36 campos y cambio de serie/sesión.
+- No se ejecutó SQL en Supabase remoto ni se compiló el proyecto Unity completo. No se realizó prueba física en Quest/tablet.

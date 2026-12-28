@@ -1,0 +1,114 @@
+<ion-content class="exercises-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+
+  <div class="exercises-container">
+
+    <header class="exercises-toolbar">
+      <div>
+        <span class="eyebrow">Biblioteca clínica</span>
+        <h1>Ejercicios</h1>
+        <p>Administra ejercicios y rutinas para tus pacientes.</p>
+      </div>
+
+      @if (esAdministrador) {
+      <button
+        type="button"
+        class="primary-button"
+        routerLink="/crear-ejercicio"
+      >
+        + Crear ejercicio
+      </button>
+      } @else {
+        <button type="button" class="primary-button" routerLink="/pacientes">Editar tratamiento de un paciente</button>
+      }
+    </header>
+
+    <section class="search-card">
+      <input
+        type="text"
+        placeholder="Buscar ejercicio..."
+        [(ngModel)]="busqueda"
+      />
+    </section>
+
+    <section class="exercise-grid">
+
+      @for (ejercicio of ejerciciosFiltrados; track ejercicio.id) {
+
+        <article
+          class="exercise-card"
+          [class.disabled]="!ejercicio.activo"
+        >
+
+          <div class="exercise-header">
+            <div class="exercise-icon">
+              {{ ejercicio.codigo }}
+            </div>
+
+            <div>
+              <h3>{{ ejercicio.nombre }}</h3>
+              <p>{{ ejercicio.categoria }}</p>
+            </div>
+
+            @if (!ejercicio.activo) {
+              <span class="disabled-badge">
+                Desactivado
+              </span>
+            }
+          </div>
+
+          <p>Tratamiento configurado por el kinesiólogo para cada paciente.</p>
+          <div class="exercise-description">
+            <strong>Descripción</strong>
+            <p>{{ ejercicio.descripcion }}</p>
+          </div>
+
+            <div class="exercise-actions">
+
+              @if (!esAdministrador) {
+                <button type="button" class="outline-button" routerLink="/pacientes">Ver mis pacientes</button>
+              } @else if (ejercicio.activo) {
+
+                <button
+                  type="button"
+                  class="outline-button"
+                  [routerLink]="[
+                    '/editar-ejercicio-base',
+                    ejercicio.id
+                  ]"
+                >
+                  Editar
+                </button>
+
+                <button
+                  type="button"
+                  class="danger-button"
+                  (click)="desactivarEjercicio(ejercicio.id)"
+                >
+                  Desactivar
+                </button>
+
+              } @else {
+
+                <button
+                  type="button"
+                  class="activate-button"
+                  (click)="activarEjercicio(ejercicio.id)"
+                >
+                  Activar
+                </button>
+
+              }
+
+            </div>
+
+        </article>
+
+      }
+
+    </section>
+
+  </div>
+</ion-content>
+
+<app-nav-medico></app-nav-medico>

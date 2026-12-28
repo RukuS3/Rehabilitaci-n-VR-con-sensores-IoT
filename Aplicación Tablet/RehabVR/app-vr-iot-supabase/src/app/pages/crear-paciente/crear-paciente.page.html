@@ -1,0 +1,209 @@
+<ion-content class="create-patient-page">
+  <div class="create-patient-container">
+
+@if (!pacienteCreado) {
+  <header class="create-patient-header">
+    <div>
+      <span class="eyebrow">Gestión clínica</span>
+      <h1>Nuevo paciente</h1>
+      <p>
+        Registra la ficha clínica y genera un código para activar su cuenta.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="back-button"
+      routerLink="/pacientes"
+    >
+      ← Volver
+    </button>
+  </header>
+
+  <form class="patient-form-card" (ngSubmit)="guardarPaciente()">
+    <section class="form-section">
+      <div class="section-heading">
+        <span>1</span>
+
+        <div>
+          <h2>Datos personales</h2>
+          <p>Información principal del paciente.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field full-field">
+          <span>Nombre completo *</span>
+
+          <input
+            type="text"
+            name="nombre"
+            placeholder="Ej: Camila Rojas"
+            [(ngModel)]="formulario.nombre"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>RUT *</span>
+
+          <input
+            type="text"
+            name="rut"
+            placeholder="12.345.678-9"
+            [(ngModel)]="formulario.rut"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Fecha de nacimiento</span>
+
+          <input
+            type="date"
+            name="fechaNacimiento"
+            [(ngModel)]="formulario.fechaNacimiento"
+          />
+        </label>
+
+        <label class="field">
+          <span>Correo electrónico *</span>
+
+          <input
+            type="email"
+            name="correo"
+            placeholder="paciente@correo.cl"
+            [(ngModel)]="formulario.correo"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Teléfono</span>
+
+          <input
+            type="tel"
+            name="telefono"
+            placeholder="+56 9 1234 5678"
+            [(ngModel)]="formulario.telefono"
+          />
+        </label>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="section-heading">
+        <span>2</span>
+
+        <div>
+          <h2>Información clínica</h2>
+          <p>Datos iniciales para la ficha de rehabilitación.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field full-field">
+          <span>Diagnóstico o motivo de rehabilitación</span>
+
+          <input
+            type="text"
+            name="diagnostico"
+            placeholder="Ej: Recuperación de movilidad de hombro derecho"
+            [(ngModel)]="formulario.diagnostico"
+          />
+        </label>
+
+        <label class="field full-field">
+          <span>Observaciones clínicas</span>
+
+          <textarea
+            name="observacion"
+            rows="4"
+            placeholder="Indicaciones iniciales, restricciones o antecedentes relevantes..."
+            [(ngModel)]="formulario.observacion"
+          ></textarea>
+        </label>
+      </div>
+    </section>
+
+    @if (mensajeError) {
+      <div class="error-message">
+        <span>!</span>
+        <p>{{ mensajeError }}</p>
+      </div>
+    }
+
+    <div class="form-actions">
+      <button
+        type="button"
+        class="secondary-button"
+        routerLink="/pacientes"
+      >
+        Cancelar
+      </button>
+
+      <button
+        type="submit"
+        class="primary-button"
+        [disabled]="guardando"
+      >
+        {{ guardando ? 'Guardando...' : 'Crear paciente' }}
+      </button>
+    </div>
+  </form>
+} @else {
+  <section class="activation-card">
+    <div class="success-icon">✓</div>
+
+    <span class="eyebrow">Ficha creada correctamente</span>
+    <h1>Paciente registrado</h1>
+
+    <p>
+      La ficha de <strong>{{ pacienteCreado.nombre }}</strong> fue guardada.
+      Entrega este código al paciente para que active su cuenta.
+    </p>
+
+    <div class="activation-code-box">
+      <span>Código de activación</span>
+      <strong>{{ pacienteCreado.codigoActivacion }}</strong>
+      <small>El paciente lo utilizará una sola vez.</small>
+    </div>
+
+    <div class="activation-info">
+      <span>i</span>
+
+      <p>
+        El paciente debe ingresar a “Activar cuenta”, escribir su RUT o correo,
+        usar este código y crear su contraseña.
+      </p>
+    </div>
+
+    <div class="activation-actions">
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="crearOtroPaciente()"
+      >
+        + Crear otro paciente
+      </button>
+
+      <button
+        type="button"
+        class="primary-button"
+        [routerLink]="['/perfil-paciente']"
+        [queryParams]="{ id: pacienteCreado.id }"
+      >
+        Ver ficha clínica
+      </button>
+    </div>
+
+    <a class="patients-link" routerLink="/pacientes">
+      Volver a pacientes
+    </a>
+  </section>
+}
+
+  </div>
+</ion-content>
+
+<app-nav-medico></app-nav-medico>

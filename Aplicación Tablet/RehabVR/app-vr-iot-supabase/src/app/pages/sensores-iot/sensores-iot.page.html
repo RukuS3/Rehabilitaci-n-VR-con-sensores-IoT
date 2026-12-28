@@ -1,0 +1,191 @@
+<ion-content class="sensors-page">
+  <div class="sensors-container">
+
+<header class="sensors-header">
+  <div>
+    <span class="eyebrow">Monitoreo remoto</span>
+    <h1>Sensores IoT</h1>
+    <p>
+      Últimas lecturas IoT/VR registradas y métricas de las sesiones de rehabilitación.
+    </p>
+  </div>
+
+  <div class="sensors-count">
+    <strong>{{ sensoresFiltrados.length }}</strong>
+    <span>sensores</span>
+  </div>
+</header>
+
+<section class="filters-card">
+  <label class="patient-readings-label">Consultar lecturas de un paciente
+    <select class="patient-readings-select" [(ngModel)]="pacienteLecturas">
+      <option value="">Selecciona un paciente</option>
+      @for (sensor of sensores; track sensor.pacienteId) { <option [value]="sensor.pacienteId">{{ sensor.pacienteNombre }}</option> }
+    </select>
+  </label>
+</section>
+@if (pacienteLecturas) { <app-historial-distancia [pacienteId]="pacienteLecturas" [actualizacion]="revisionDatos" /> }
+
+<section class="filters-card">
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+
+    <input
+      type="text"
+      placeholder="Buscar paciente o dispositivo..."
+      [(ngModel)]="textoBusqueda"
+    />
+  </div>
+
+  <div class="filter-row">
+    <button
+      class="filter-chip"
+      [class.active]="filtroSeleccionado === 'Todos'"
+      (click)="seleccionarFiltro('Todos')"
+    >
+      Todos
+    </button>
+
+    <button
+      class="filter-chip"
+      [class.active]="filtroSeleccionado === 'Con datos'"
+      (click)="seleccionarFiltro('Con datos')"
+    >
+      Con datos
+    </button>
+
+    <button
+      class="filter-chip"
+      [class.active]="filtroSeleccionado === 'Alertas'"
+      (click)="seleccionarFiltro('Alertas')"
+    >
+      Alertas
+    </button>
+
+    <button
+      class="filter-chip"
+      [class.active]="filtroSeleccionado === 'Sin datos'"
+      (click)="seleccionarFiltro('Sin datos')"
+    >
+      Sin datos
+    </button>
+
+    @if (hayFiltrosActivos) {
+      <button class="clear-button" (click)="limpiarFiltros()">
+        Limpiar
+      </button>
+    }
+  </div>
+</section>
+
+<section class="summary-grid">
+  <article class="summary-card connected-card">
+    <span>Con datos</span>
+    <strong>{{ totalConectados }}</strong>
+  </article>
+
+  <article class="summary-card warning-card">
+    <span>Con alertas</span>
+    <strong>{{ totalAlertas }}</strong>
+  </article>
+
+  <article class="summary-card offline-card">
+    <span>Sin datos</span>
+    <strong>{{ totalSinConexion }}</strong>
+  </article>
+</section>
+
+<section class="sensors-list">
+  @if (sensoresFiltrados.length > 0) {
+    @for (sensor of sensoresFiltrados; track sensor.pacienteId) {
+      <button
+        class="sensor-card"
+        [routerLink]="['/perfil-paciente']"
+        [queryParams]="{ id: sensor.pacienteId }"
+      >
+        <div class="sensor-card-header">
+          <div class="patient-identity">
+            <div class="avatar">{{ sensor.iniciales }}</div>
+
+            <div>
+              <strong>{{ sensor.pacienteNombre }}</strong>
+              <span>{{ sensor.nombreSensor }}</span>
+            </div>
+          </div>
+
+          <span
+            class="status"
+            [class.connected]="sensor.estado === 'connected'"
+            [class.warning]="sensor.estado === 'warning'"
+            [class.offline]="sensor.estado === 'offline'"
+          >
+            {{ sensor.etiqueta }}
+          </span>
+        </div>
+
+        <div class="sensor-info-row">
+          <div>
+            <span>Última sincronización</span>
+            <strong>{{ sensor.ultimaSincronizacion }}</strong>
+          </div>
+
+          <div class="battery">
+            <span>Lecturas</span>
+            <strong>{{ sensor.lecturas }}</strong>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span>ROM detectado</span>
+            <strong>{{ sensor.rom }}</strong>
+          </div>
+
+          <div class="metric">
+            <span>Precisión</span>
+            <strong>{{ sensor.precision }}</strong>
+          </div>
+
+          <div class="metric">
+            <span>Simetría</span>
+            <strong>{{ sensor.simetria }}</strong>
+          </div>
+        </div>
+
+        <div
+          class="sensor-message"
+          [class.warning-message]="sensor.estado === 'warning'"
+          [class.offline-message]="sensor.estado === 'offline'"
+        >
+          <span>
+            {{
+              sensor.estado === 'connected'
+                ? '✓'
+                : sensor.estado === 'warning'
+                ? '!'
+                : 'i'
+            }}
+          </span>
+
+          <p>{{ sensor.mensaje }}</p>
+        </div>
+
+        <div class="sensor-footer">
+          <span>Fuente de datos: Supabase · sensor_readings.</span>
+          <strong>Ver perfil clínico ›</strong>
+        </div>
+      </button>
+    }
+  } @else {
+    <div class="empty-sensors">
+      <span>📡</span>
+      <strong>No se encontraron sensores</strong>
+      <p>Prueba con otro filtro o revisa la información disponible.</p>
+    </div>
+  }
+</section>
+
+  </div>
+</ion-content>
+
+<app-nav-medico></app-nav-medico>

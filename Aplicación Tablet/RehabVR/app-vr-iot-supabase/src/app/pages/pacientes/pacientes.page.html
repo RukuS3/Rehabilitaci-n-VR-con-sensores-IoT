@@ -1,0 +1,186 @@
+<ion-content class="patients-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+  @else if (errorCarga) { <div class="data-load-error" role="alert"><p>{{ errorCarga }}</p><button type="button" (click)="recargar()">Reintentar</button></div> }
+  @else {
+
+  <div class="patients-container">
+
+<header class="patients-toolbar">
+  <div class="patients-header-top">
+    <div class="patients-title">
+      <span class="eyebrow">Gestión clínica</span>
+      <h1>Pacientes</h1>
+      <p>Listado de pacientes registrados en rehabilitación.</p>
+    </div>
+
+    <div class="patient-count">
+      <strong>{{ cantidadPacientesMostrados }}</strong>
+      <span>{{ etiquetaConteo }}</span>
+    </div>
+  </div>
+</header>
+
+<section class="search-card">
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+
+    <input
+      type="text"
+      placeholder="Buscar paciente o ejercicio..."
+      [(ngModel)]="textoBusqueda"
+    />
+  </div>
+
+  <div class="filter-row">
+    <button
+      class="filter-chip"
+      [class.active]="filtroSeleccionado === 'Todos'"
+      (click)="seleccionarFiltro('Todos')"
+    >
+      Todos
+    </button>
+
+    <button
+      class="filter-chip"
+      [class.active]="filtroSeleccionado === 'Activos'"
+      (click)="seleccionarFiltro('Activos')"
+    >
+      Activos
+    </button>
+
+    <button
+      class="filter-chip"
+      [class.active]="filtroSeleccionado === 'Alertas'"
+      (click)="seleccionarFiltro('Alertas')"
+    >
+      Alertas
+    </button>
+
+    <button
+      class="filter-chip"
+      [class.active]="filtroSeleccionado === 'Sin sesiones'"
+      (click)="seleccionarFiltro('Sin sesiones')"
+    >
+      Sin sesiones
+    </button>
+  </div>
+</section>
+
+<section class="new-patient-section">
+  <button
+    type="button"
+    class="new-patient-button"
+    routerLink="/crear-paciente"
+  >
+    + Nuevo paciente
+  </button>
+</section>
+
+<section class="patient-section">
+  <div class="patient-section-header">
+    <div>
+      <h2>Pacientes en tratamiento</h2>
+      <p>Planes activos, alertas clínicas y pacientes sin sesiones.</p>
+    </div>
+
+    <span class="section-count">
+      {{ pacientesEnTratamiento.length }}
+    </span>
+  </div>
+
+  <div class="patient-list">
+    @if (pacientesEnTratamiento.length > 0) {
+      @for (paciente of pacientesEnTratamiento; track paciente.id) {
+        <button
+          class="patient-card"
+          [routerLink]="['/perfil-paciente']"
+          [queryParams]="{ id: paciente.id }"
+        >
+          <div class="avatar">
+            {{ paciente.iniciales }}
+          </div>
+
+          <div class="patient-info">
+            <strong>{{ paciente.nombre }}</strong>
+            <p>{{ paciente.detalle }}</p>
+            <span>{{ paciente.ultimaSesionTexto }}</span>
+          </div>
+
+          <div class="patient-side">
+            <span
+              class="status"
+              [class.good]="paciente.estado === 'good'"
+              [class.medium]="paciente.estado === 'medium'"
+              [class.alert]="paciente.estado === 'alert'"
+            >
+              {{ paciente.etiqueta }}
+            </span>
+
+            <span class="go-arrow">›</span>
+          </div>
+        </button>
+      }
+    } @else {
+      <div class="empty-patients">
+        <strong>No se encontraron pacientes en tratamiento</strong>
+        <p>Prueba cambiando el filtro o el texto de búsqueda.</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="patient-section completed-section">
+  <div class="patient-section-header">
+    <div>
+      <h2>Pacientes con plan finalizado</h2>
+      <p>Pacientes que completaron todas las sesiones asignadas.</p>
+    </div>
+
+    <span class="section-count completed-count">
+      {{ pacientesFinalizados.length }}
+    </span>
+  </div>
+
+  <div class="patient-list">
+    @if (pacientesFinalizados.length > 0) {
+      @for (paciente of pacientesFinalizados; track paciente.id) {
+        <button
+          class="patient-card completed-patient-card"
+          [routerLink]="['/perfil-paciente']"
+          [queryParams]="{ id: paciente.id }"
+        >
+          <div class="avatar">
+            {{ paciente.iniciales }}
+          </div>
+
+          <div class="patient-info">
+            <strong>{{ paciente.nombre }}</strong>
+            <p>{{ paciente.detalle }}</p>
+            <span>{{ paciente.ultimaSesionTexto }}</span>
+          </div>
+
+          <div class="patient-side">
+            <span class="status good">
+              {{ paciente.etiqueta }}
+            </span>
+
+            <span class="go-arrow">›</span>
+          </div>
+        </button>
+      }
+    } @else {
+      <div class="empty-patients">
+        <strong>Aún no hay planes finalizados</strong>
+        <p>
+          Los pacientes aparecerán aquí cuando completen todas sus sesiones.
+        </p>
+      </div>
+    }
+  </div>
+</section>
+
+  </div>
+  }
+</ion-content>
+
+<app-nav-medico></app-nav-medico>

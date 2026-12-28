@@ -1,0 +1,64 @@
+<ion-content class="progress-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+
+  <div class="progress-container">
+    <header class="progress-toolbar">
+      <div><span class="eyebrow">Seguimiento personal</span><h1>Mi progreso</h1><p>Consulta tu plan y las medidas registradas en cada sesión.</p></div>
+    </header>
+    @if (error) { <p role="alert">{{ error }}</p><button class="secondary-button" (click)="cargar()">Reintentar</button> }
+    @else if (cargando) { <p role="status">Cargando tu plan…</p> }
+    @else {
+      <section class="progress-summary-grid">
+        <article class="summary-card"><span>Sesiones de ejercicio completadas</span><h2>{{ sesionesCompletadas }} / {{ sinMeta ? 'meta incompleta' : sesionesPlanificadas }}</h2><p>Suma de todos los ejercicios; citas con el kinesiólogo aparte</p></article>
+        <article class="summary-card"><span>Cumplimiento del plan</span><h2>{{ sinMeta ? 'Meta incompleta' : sesionesPlanificadas ? progresoPlan + '%' : 'Sin plan' }}</h2><p>No equivale a recuperación clínica</p></article>
+      </section>
+    }
+    @if (!cargando && !error) {
+      <section class="goals-card treatment-goals">
+        <div class="goals-heading"><span class="eyebrow">Tu plan, paso a paso</span><h2>Mis metas</h2>
+          <p>Tu kinesiólogo define cuántas sesiones realizar en cada ejercicio. El total del plan es la suma de esas cantidades; no es un número fijo.</p></div>
+        <div class="plan-explanation">
+          <strong>¿Qué cuenta como una sesión?</strong>
+          <p>Una ejecución completa del ejercicio con todas sus series y repeticiones. Una cita con tu kinesiólogo puede incluir varias sesiones de ejercicio. Las sesiones canceladas no cuentan como completadas.</p>
+        </div>
+        <div class="goals-grid">
+          @for (a of asignaciones; track a.id) {
+            <article class="goal-item">
+              <div class="goal-title"><h3>{{ a.ejercicio.nombre }}</h3>
+                <span class="goal-status" [class.done]="tieneMeta(a) && pendientesMeta(a) === 0">{{ tieneMeta(a) && pendientesMeta(a) === 0 ? 'Meta cumplida' : a.estado === 'Activo' ? 'En curso' : 'Pendiente' }}</span></div>
+              @if (tieneMeta(a)) {
+                <p class="goal-count"><strong>{{ a.sesionesCompletadas }} / {{ a.sesionesAsignadas }}</strong> sesiones completadas</p>
+                <progress [value]="avanceMeta(a)" max="100" [attr.aria-label]="'Avance de ' + a.ejercicio.nombre">{{ avanceMeta(a) }}%</progress>
+                <p>{{ pendientesMeta(a) === 0 ? 'Completaste las sesiones de esta pauta.' : pendientesMeta(a) === 1 ? 'Te queda 1 sesión de ejercicio.' : 'Te quedan ' + pendientesMeta(a) + ' sesiones de ejercicio.' }}</p>
+              } @else { <p>Tu kinesiólogo todavía no ha definido el total de sesiones de esta pauta.</p> }
+              <dl class="goal-details">
+                <div><dt>Por sesión de ejercicio</dt><dd>{{ a.series }} series × {{ a.repeticiones }} repeticiones</dd></div>
+                <div><dt>Cada repetición</dt><dd>{{ a.duracion }} segundos</dd></div>
+                <div><dt>Descanso entre series</dt><dd>{{ a.descanso }} segundos</dd></div>
+                <div><dt>Frecuencia indicada</dt><dd>{{ a.frecuencia || 'Por definir con tu kinesiólogo' }}</dd></div>
+                <div><dt>Inicio del plan</dt><dd>{{ fechaInicio(a) }}</dd></div>
+              </dl>
+              <p class="goal-duration"><strong>{{ tiempoTexto(tiempoTrabajo(a) + tiempoDescanso(a)) }} programados por sesión</strong><br>
+                {{ tiempoTexto(tiempoTrabajo(a)) }} de trabajo + {{ tiempoTexto(tiempoDescanso(a)) }} de descansos. Las pausas por postura o conexión pueden alargar el tiempo total.</p>
+              @if (a.observacion) { <p class="goal-instructions"><strong>Indicación de tu kinesiólogo</strong><br>{{ a.observacion }}</p> }
+              @if (a.estado === 'Activo' && tieneMeta(a) && pendientesMeta(a) > 0) {
+                <a class="goal-link" routerLink="/mis-ejercicios">Preparar la siguiente sesión</a>
+              }
+            </article>
+          } @empty { <p>Todavía no tienes metas asignadas. Aparecerán cuando tu kinesiólogo prepare tu plan.</p> }
+        </div>
+      </section>
+    }
+    <app-historial-distancia [actualizacion]="revisionDatos" />
+    <section class="goals-card">
+      <h2>Objetivo de movilidad personalizado</h2>
+      <p>Las lecturas de cada ejercicio permiten observar cambios bajo las mismas condiciones de medición. La distancia a la pared, la elevación del brazo y el apoyo describen aspectos distintos del movimiento.</p>
+      <p>El objetivo personal requiere evaluación y calibración con tu kinesiólogo. Los gráficos no asignan automáticamente un porcentaje de recuperación.</p>
+    </section>
+    <section class="actions-card">
+      <div><h2>Tu rehabilitación</h2><p>Revisa tus ejercicios y sesiones anteriores.</p></div>
+      <div class="progress-actions"><button class="secondary-button" routerLink="/mis-ejercicios">Ver ejercicios</button><button class="primary-button" routerLink="/mis-sesiones">Ver sesiones</button></div>
+    </section>
+  </div>
+</ion-content>
+<app-nav-paciente />

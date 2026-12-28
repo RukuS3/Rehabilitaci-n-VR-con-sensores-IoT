@@ -1,0 +1,187 @@
+<ion-content class="sessions-page">
+  @if (cargando) { <app-estado-carga></app-estado-carga> }
+  @else if (errorCarga) { <div class="data-load-error" role="alert"><p>{{ errorCarga }}</p><button type="button" (click)="recargar()">Reintentar</button></div> }
+  @else {
+
+  <div class="sessions-container">
+
+    <header class="sessions-toolbar">
+      <div>
+        <span class="eyebrow">Seguimiento personal</span>
+        <h1>Mis sesiones</h1>
+        <p>Sesiones de ejercicio: una ejecución completa de sus series y descansos. Las citas con el kinesiólogo se coordinan por separado.</p>
+      </div>
+
+      <div class="sessions-badge">
+        <span>Completadas</span>
+        <strong>{{ sesionesCompletadas }} / {{ sinMeta ? 'meta incompleta' : sesionesPlanificadas }}</strong>
+      </div>
+    </header>
+
+    @if (proximaAsignacion; as proxima) {
+      <section class="next-session-card">
+        <div>
+          <span class="next-label">Próxima sesión</span>
+          <h2>{{ proxima.ejercicio.nombre }}</h2>
+          <p>{{ proxima.ejercicio.descripcion }}</p>
+
+          <div class="next-details">
+            <span>{{ proxima.ejercicio.series }} series</span>
+            <span>{{ proxima.ejercicio.repeticiones }} repeticiones</span>
+            <span>{{ proxima.frecuencia }}</span>
+          </div>
+        </div>
+
+        <button
+          class="view-exercises-button"
+          [routerLink]="['/sesion-vr']"
+          [queryParams]="{ asignacionId: proxima.id }"
+        >
+          Iniciar sesión VR
+        </button>
+      </section>
+    } @else {
+      <section class="next-session-card empty-next-session">
+        <div>
+          <span class="next-label">Plan de rehabilitación</span>
+          <h2>No tienes ejercicios activos</h2>
+          <p>Cuando tu kinesiólogo te asigne una rutina, aparecerá aquí.</p>
+        </div>
+
+        <button class="view-exercises-button" routerLink="/mis-ejercicios">
+          Ver ejercicios
+        </button>
+      </section>
+    }
+
+    <section class="sessions-stats-grid">
+      <article class="session-stat-card">
+        <span>Sesiones de ejercicio realizadas</span>
+        <h2>{{ sesionesCompletadas }}</h2>
+        <p>De {{ sinMeta ? 'meta incompleta' : sesionesPlanificadas }} planificadas</p>
+      </article>
+
+      <article class="session-stat-card">
+        <span>Tiempo acumulado</span>
+        <h2>{{ formatearTiempo(tiempoAcumulado) }}</h2>
+        <p>Durante el plan actual</p>
+      </article>
+
+      <article class="session-stat-card">
+        <span>Mejor ROM</span>
+        <h2>{{ mejorRom ? mejorRom + '°' : '--' }}</h2>
+        <p>Sesiones registradas</p>
+      </article>
+
+      <article class="session-stat-card">
+        <span>Calidad promedio</span>
+        <h2>{{ precisionPromedio ? precisionPromedio + '%' : '--' }}</h2>
+        <p>Movimiento controlado</p>
+      </article>
+    </section>
+
+    @if (ultimaSesion; as ultima) {
+      <section class="last-session-card">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Último resultado</span>
+            <h2>Sesión del {{ formatearFechaCompleta(ultima.fecha) }}</h2>
+            <p>
+              {{ ultima.ejercicio.nombre }} · Duración total:
+              {{ ultima.duracionMin }} min
+            </p>
+          </div>
+
+          <span class="completed-status">
+            {{ ultima.estado }}
+          </span>
+        </div>
+
+        <div class="last-session-metrics">
+          <div>
+            <span>ROM</span>
+            <strong>{{ ultima.rom }}°</strong>
+          </div>
+
+          <div>
+            <span>Precisión</span>
+            <strong>{{ ultima.precision }}%</strong>
+          </div>
+
+          <div>
+            <span>Simetría</span>
+            <strong>{{ ultima.simetria }}%</strong>
+          </div>
+
+          <div>
+            <span>Errores</span>
+            <strong>{{ ultima.errores }}</strong>
+          </div>
+        </div>
+
+        <div class="professional-note">
+          <strong>Observación automática</strong>
+          <p>{{ ultima.observacion || 'Sin observaciones adicionales.' }}</p>
+        </div>
+      </section>
+    }
+
+    <section class="history-card">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Historial</span>
+          <h2>Sesiones anteriores</h2>
+          <p>Registro real de desempeño obtenido desde VR e IoT.</p>
+        </div>
+      </div>
+
+      @if (sesiones.length > 0) {
+        <div class="sessions-list">
+          @for (sesion of sesiones; track sesion.id) {
+            <article class="session-item">
+              <div class="session-date">
+                <strong>{{ obtenerDia(sesion.fecha) }}</strong>
+                <span>{{ obtenerMes(sesion.fecha) }}</span>
+              </div>
+
+              <div class="session-info">
+                <span class="session-type">{{ sesion.ejercicio.categoria }}</span>
+                <h3>{{ sesion.ejercicio.nombre }}</h3>
+                <p>
+                  {{ sesion.duracionMin }} min · ROM máximo:
+                  {{ sesion.rom }}°
+                </p>
+              </div>
+
+              <div class="session-result">
+                <span>Precisión</span>
+                <strong>{{ sesion.precision }}%</strong>
+              </div>
+
+              <span
+                class="session-status"
+                [class.good]="sesion.estado === 'Completada'"
+                [class.warning]="sesion.estado === 'Con observación'"
+              >
+                {{ sesion.estado }}
+              </span>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <div class="empty-icon">VR</div>
+          <h2>Aún no registras sesiones</h2>
+          <p>
+            Inicia una sesión desde Mis ejercicios y tus resultados aparecerán
+            automáticamente en este historial.
+          </p>
+        </div>
+      }
+    </section>
+
+  </div>
+  }
+</ion-content>
+
+<app-nav-paciente></app-nav-paciente>

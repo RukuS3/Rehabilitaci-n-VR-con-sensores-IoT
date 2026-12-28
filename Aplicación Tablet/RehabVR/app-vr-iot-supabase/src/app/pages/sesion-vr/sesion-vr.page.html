@@ -1,0 +1,469 @@
+<ion-content class="vr-page">
+  <div class="vr-container">
+
+    <!-- ==================================
+         HEADER
+         ================================== -->
+
+    <header class="page-header">
+      <button
+        type="button"
+        class="back-button"
+        routerLink="/mis-ejercicios"
+      >
+        ←
+      </button>
+
+      <div>
+        <span class="eyebrow">
+          Rehabilitación VR
+        </span>
+
+        <h1>Sesión de ejercicio</h1>
+
+        <p>
+          Inicia una sesión de rehabilitación y realiza
+          el ejercicio desde el visor de realidad virtual.
+        </p>
+      </div>
+    </header>
+
+
+    <!-- ==================================
+         CARGANDO
+         ================================== -->
+
+    @if (cargando) {
+
+      <section class="status-card">
+        <h2>Cargando ejercicio...</h2>
+
+        <p>
+          Estamos preparando la información de tu sesión.
+        </p>
+      </section>
+
+    }
+
+
+    <!-- ==================================
+         ASIGNACIÓN NO ENCONTRADA
+         ================================== -->
+
+    @else if (noHayAsignacion) {
+
+      <section class="status-card error-card">
+
+        <div class="status-indicator cancelled">
+          No disponible
+        </div>
+
+        <h2>
+          Ejercicio no disponible
+        </h2>
+
+        <p>
+          No se encontró una asignación válida
+          para este ejercicio.
+        </p>
+
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="volverAMisEjercicios()"
+        >
+          Volver a mis ejercicios
+        </button>
+
+      </section>
+
+    }
+
+
+    <!-- ==================================
+         EJERCICIO
+         ================================== -->
+
+    @else if (asignacion) {
+
+      <section class="exercise-card">
+
+        <div class="exercise-code">
+          {{ asignacion.ejercicio.codigo }}
+        </div>
+
+        <div class="exercise-data">
+
+          <span class="subtitle">
+            Ejercicio asignado
+          </span>
+
+          <h2>
+            {{ asignacion.ejercicio.nombre }}
+          </h2>
+
+          <p>
+            {{ asignacion.ejercicio.categoria }}
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==================================
+           ERROR
+           ================================== -->
+
+      @if (mensajeError) {
+
+        <div class="message error">
+          {{ mensajeError }}
+        </div>
+
+      }
+
+
+      <!-- ==================================
+           PREPARADO PARA INICIAR
+           ================================== -->
+
+      @if (estado === 'esperando') {
+
+        <section class="status-card waiting-card">
+
+          <div class="status-indicator waiting">
+            Preparado
+          </div>
+
+          <h2>
+            Preparado para comenzar
+          </h2>
+
+          <p>
+            Al iniciar se creará una nueva sesión
+            asociada a este ejercicio.
+          </p>
+
+          <p>
+            Primero abre RehabVR en el visor e inicia sesión con la misma cuenta del paciente. Luego pulsa iniciar aquí y selecciona esta sesión en el visor.
+          </p>
+
+          <div class="waiting-animation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <button
+            type="button"
+            class="primary-button"
+            [disabled]="iniciando"
+            (click)="iniciarSesionVr()"
+          >
+            {{
+              iniciando
+                ? 'Iniciando sesión...'
+                : 'Iniciar sesión VR'
+            }}
+          </button>
+
+        </section>
+
+      }
+
+
+      <!-- ==================================
+           SESIÓN ACTIVA
+           ================================== -->
+
+      @if (estado === 'activa') {
+
+        <section class="status-card active-card">
+
+          <div class="status-indicator active">
+            Sesión en progreso
+          </div>
+
+          <h2>
+            Sesión VR iniciada
+          </h2>
+
+          <h3>{{ faseTexto }}</h3>
+          @if (control && controlVigente) {
+            <p>Serie {{ control.current_series }} de {{ control.series }} · {{ restanteFase }} segundos restantes</p>
+            <p>{{ control.repetitions }} repeticiones guiadas × {{ control.repetition_seconds }} segundos. Descanso entre series: {{ control.rest_seconds }} segundos.</p>
+          }
+          <p>Al perder postura o conexión se pausa el trabajo. Si no vas a continuar, cancela la sesión. La última serie se cierra automáticamente con el visor conectado.</p>
+          <div class="timer">
+            {{ tiempoFaseTexto }}
+          </div>
+
+          <p>
+            {{ etiquetaTemporizador }}
+          </p>
+
+          <p>
+            Ahora realiza el ejercicio desde el visor VR.
+            La aplicación actualizará automáticamente
+            los resultados cuando termine la sesión.
+          </p>
+
+
+          <!-- ==================================
+               INFORMACIÓN DE SESIÓN
+               ================================== -->
+
+          <div class="live-info">
+
+            <div>
+              <span>
+                Estado
+              </span>
+
+              <strong>
+                En progreso
+              </strong>
+            </div>
+
+            <div>
+              <span>
+                Ejercicio
+              </span>
+
+              <strong>
+                {{ asignacion.ejercicio.nombre }}
+              </strong>
+            </div>
+
+          </div>
+
+          <div class="session-actions">
+            <button
+              type="button"
+              class="cancel-session-button"
+              [disabled]="cancelando"
+              (click)="cancelarSesionVr()"
+            >
+              {{
+                cancelando
+                  ? 'Cancelando...'
+                  : 'Cancelar sesión'
+              }}
+            </button>
+          </div>
+
+        </section>
+
+      }
+
+
+      <!-- ==================================
+           SESIÓN FINALIZADA
+           ================================== -->
+
+      @if (
+        estado === 'finalizada' &&
+        sesion
+      ) {
+
+        <section class="status-card completed-card">
+
+          <div class="status-indicator completed">
+            Sesión completada
+          </div>
+
+          <h2>
+            Resultados de la sesión
+          </h2>
+
+          <p>
+            Se completó el tiempo de trabajo prescrito de todas las series. Esto no confirma por sí solo las repeticiones ejecutadas ni la calidad clínica del movimiento.
+          </p>
+
+
+          <!-- ==================================
+               RESULTADOS
+               ================================== -->
+
+          <div class="results-grid">
+
+            <!-- DURACIÓN -->
+
+            <div class="result-item">
+
+              <span>
+                Duración
+              </span>
+
+              <strong>
+                {{ mostrarDuracion() }}
+              </strong>
+
+            </div>
+
+
+            <!-- ROM -->
+
+            <div class="result-item">
+
+              <span>
+                ROM
+              </span>
+
+              <strong>
+                {{
+                  mostrarMetrica(
+                    sesion.rom,
+                    '°'
+                  )
+                }}
+              </strong>
+
+            </div>
+
+
+            <!-- PRECISIÓN -->
+
+            <div class="result-item">
+
+              <span>
+                Precisión
+              </span>
+
+              <strong>
+                {{
+                  mostrarMetrica(
+                    sesion.precision,
+                    '%'
+                  )
+                }}
+              </strong>
+
+            </div>
+
+
+            <!-- SIMETRÍA -->
+
+            <div class="result-item">
+
+              <span>
+                Simetría
+              </span>
+
+              <strong>
+                {{
+                  mostrarMetrica(
+                    sesion.simetria,
+                    '%'
+                  )
+                }}
+              </strong>
+
+            </div>
+
+
+            <!-- ERRORES -->
+
+            <div class="result-item">
+
+              <span>
+                Errores
+              </span>
+
+              <strong>
+                {{
+                  sesion.errores !== null &&
+                  sesion.errores !== undefined
+                    ? sesion.errores
+                    : 'Pendiente de sensor'
+                }}
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- ==================================
+               OBSERVACIÓN
+               ================================== -->
+
+          @if (sesion.observacion) {
+
+            <div class="observation">
+
+              <strong>
+                Observación
+              </strong>
+
+              <p>
+                {{ sesion.observacion }}
+              </p>
+
+            </div>
+
+          }
+
+
+          <!-- ==================================
+               VOLVER
+               ================================== -->
+
+          <button
+            type="button"
+            class="primary-button"
+            (click)="volverAMisEjercicios()"
+          >
+            Volver a mis ejercicios
+          </button>
+
+        </section>
+
+      }
+
+
+      <!-- ==================================
+           SESIÓN CANCELADA
+           ================================== -->
+
+      @if (estado === 'cancelada') {
+
+        <section class="status-card cancelled-card">
+
+          <div class="status-indicator cancelled">
+            Sesión cancelada
+          </div>
+
+          <h2>
+            La sesión no fue completada
+          </h2>
+
+          <p>
+            La sesión VR fue cancelada antes
+            de finalizar el ejercicio.
+          </p>
+
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="volverAMisEjercicios()"
+          >
+            Volver a mis ejercicios
+          </button>
+
+        </section>
+
+      }
+
+      @if (sesion) {
+        @if (esElevacionFrontal(asignacion.ejercicio.nombre) || asignacion.ejercicio.guiaInstrucciones === 'elevacion_frontal') {
+          <app-elevacion-frontal [sesionId]="sesion.id" [ejercicioId]="asignacion.ejercicioId" [enVivo]="true" />
+        } @else {
+        <app-lecturas-distancia [sesionId]="sesion.id" [ejercicioId]="asignacion.ejercicioId" [actualizacion]="estado === 'activa' ? 0 : 1" />
+        }
+      }
+    }
+
+  </div>
+</ion-content>

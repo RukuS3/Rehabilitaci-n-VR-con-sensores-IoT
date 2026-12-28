@@ -1,0 +1,91 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <div class="guide-toolbar">
+      <p class="toolbar-title">Instrucciones</p>
+      <button type="button" class="close-guide" (click)="cerrar()" aria-label="Cerrar instrucciones">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        <span>Cerrar</span>
+      </button>
+    </div>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <main class="guide">
+    <header class="guide-heading">
+      <span class="eyebrow">TU GUÍA DE EJERCICIO</span>
+      <h1>{{ ejercicio.nombre }}</h1>
+      @if (soloVr) { <p class="vr-label">Solo VR · Sin sensor externo</p> }
+      @if (ejercicio.descripcion) { <p class="description">{{ ejercicio.descripcion }}</p> }
+    </header>
+    @if (tieneVideos) {
+      <div class="guide-layout">
+        <nav class="steps" aria-label="Pasos de la guía">
+          <p class="nav-heading">Antes de comenzar</p>
+          @for (item of pasos; track item.archivo; let i = $index) {
+            <button type="button" [class.selected]="paso === i" [attr.aria-current]="paso === i ? 'step' : null" (click)="seleccionarPaso(i)">
+              <span class="step-number">{{ i + 1 }}</span>
+              <span class="step-label"><strong>{{ item.titulo }}</strong><small>{{ item.subtitulo }}</small></span>
+              <span class="step-arrow" aria-hidden="true">›</span>
+            </button>
+          }
+          <p class="nav-note">Mira cada video a tu ritmo. Puedes pausarlo o volver a verlo.</p>
+        </nav>
+        <section class="video-card" aria-label="Video del paso seleccionado">
+          <div class="video-heading">
+            <div><span class="eyebrow">PASO {{ paso + 1 }} DE {{ pasos.length }}</span><h2 aria-live="polite">{{ actual.subtitulo }}</h2></div>
+            <span class="silent-badge">{{ actual.conAudio ? 'Audio opcional' : 'Sin audio' }}</span>
+          </div>
+          @for (item of [actual]; track item.archivo) {
+            <video #reproductor controls playsinline [muted]="true" preload="none"
+              [attr.aria-label]="'Video: ' + item.titulo"
+              [poster]="'assets/videos/' + item.archivo + '.jpg'"
+              [src]="'assets/videos/' + item.archivo + '.mp4'"
+              (error)="registrarError($event)">
+              Tu dispositivo no puede reproducir este video.
+            </video>
+          }
+          @if (errorVideo) {
+            <div class="video-error" role="alert">No fue posible reproducir el video. Puedes consultar la explicación de este paso.
+              <button type="button" (click)="reintentar()">Reintentar</button>
+            </div>
+          }
+          <div class="video-details">
+            <p class="step-description">{{ actual.texto }}</p>
+            <p class="key-point"><strong>Recuerda</strong>{{ actual.clave }}</p>
+            <div class="step-actions">
+              <button type="button" [disabled]="paso === 0" (click)="seleccionarPaso(paso - 1)">← Anterior</button>
+              @if (paso < pasos.length - 1) {
+                <button type="button" class="primary" (click)="seleccionarPaso(paso + 1)">Siguiente paso →</button>
+              } @else {
+                <button type="button" class="primary" (click)="cerrar()">Volver al ejercicio</button>
+              }
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="notice">Videos ilustrativos generados con IA. {{ soloVr ? 'Sigue la técnica indicada por tu kinesiólogo para la elevación frontal.' : 'La técnica y la colocación del sensor deben ser validadas por tu kinesiólogo.' }}</p>
+    } @else {
+      <p class="notice">Este ejercicio todavía no tiene videos asociados. Revisa las indicaciones de tu kinesiólogo a continuación.</p>
+    }
+    @if (soloVr) {
+      <section class="prescription vr-summary"><div class="prescription-copy">
+        <h2>Elevación frontal · Solo VR</h2>
+        <ol><li>Comienza con el brazo abajo y el pulgar hacia arriba.</li>
+        <li>Eleva el brazo recto hacia adelante hasta la altura del hombro.</li>
+        <li>Sigue las series y repeticiones indicadas por tu kinesiólogo.</li></ol>
+        <p>Este ejercicio utiliza el visor VR, sin sensor externo.</p>
+      </div></section>
+    }
+    <section class="prescription">
+      <div class="prescription-copy"><span class="eyebrow">TU PAUTA PERSONALIZADA</span><h2>Indicaciones de tu kinesiólogo</h2>
+        <p class="instructions">{{ ejercicio.indicaciones || 'Sin indicaciones adicionales. Consulta a tu kinesiólogo si tienes dudas antes de comenzar.' }}</p>
+      </div>
+      <dl>
+        <div><dt>Series</dt><dd>{{ ejercicio.series }}</dd></div>
+        <div><dt>Repeticiones</dt><dd>{{ ejercicio.repeticiones }}</dd></div>
+        <div><dt>Duración</dt><dd>{{ ejercicio.duracion }} <small>s</small></dd></div>
+        <div><dt>Descanso</dt><dd>{{ ejercicio.descanso }} <small>s</small></dd></div>
+      </dl>
+    </section>
+  </main>
+</ion-content>

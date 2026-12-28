@@ -1,0 +1,25 @@
+RehabVR v17 — 27-11-2026
+
+APK: RehabVR-tablet-v17.apk
+Paquete: cl.srd.rehabvriot; versionCode 17; versionName 1.0.17.
+Compilación web de producción y Android: correctas.
+AGP 8.10.1, Gradle 8.14.3, JDK 21. Firma de desarrollo v2/v3 verificada,
+misma clave que v14/v15/v16. Certificado SHA-256:
+57142b67205224b7564471d4667ad470bbf070e6700eb3ae444176084dc599c6
+APK SHA-256:
+ea09dff9569de0d33f4094b9f82b7b73ee43761e3fabea17bbfeaea6b019f398
+
+29 pruebas Angular aprobadas en navegador (TOTAL: 29 SUCCESS, salida 0).
+SQL20 validado localmente con PGlite/PostgreSQL y usuarios/datos ficticios.
+Seis scripts de regresión Node aprobados, incluido el caso nuevo sin rango.
+PDF combinado de 3 páginas revisado visualmente; datos ficticios de prueba.
+Raspberry es idéntico a v16: no requiere cambiar el programa ni reinstalar
+sus dependencias. Esa versión tenía 69 pruebas Python aprobadas.
+Nueve videos verificados byte por byte. JS de APK idéntico al build final.
+SQL20 del proyecto y de la carpeta superior: idénticos.
+
+No aplicado en Supabase remoto ni instalado en la tablet física.
+Se requiere la prueba conjunta con Raspberry/Arduino/Quest y la referencia
+real de distancia del sensor de antebrazo. No se calcula un ángulo a partir
+del ultrasónico ni se inventa una evaluación escapular independiente.
+El tercer ejercicio permanece solo VR, pendiente del código Unity.

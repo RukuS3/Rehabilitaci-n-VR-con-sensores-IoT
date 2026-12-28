@@ -1,0 +1,68 @@
+<section class="distance-panel quad-panel">
+  <header><div><span class="eyebrow">Registro de la sesión</span><h2>Estabilización escapular</h2><p>Alcance del brazo, apoyo y repeticiones registradas.</p></div>
+    <button type="button" (click)="cargar()" [disabled]="cargando">{{ cargando ? 'Cargando…' : 'Actualizar lecturas' }}</button></header>
+  @if (cargando) { <app-estado-carga mensaje="Cargando datos de estabilización…" /> }
+  @else if (error) { <p role="alert" class="error">{{ error }}</p> }
+  @else {
+    @if (registro.aviso) { <p class="event-notice" role="status">{{ registro.aviso }}</p> }
+    @if (resumen.trabajo.length) {
+      <div class="metrics">
+        <div><span>Repeticiones informadas · izquierda</span><strong>{{ numero(resumen.repeticionesIzquierda) }}</strong></div>
+        <div><span>Repeticiones informadas · derecha</span><strong>{{ numero(resumen.repeticionesDerecha) }}</strong></div>
+        <div><span>Muestras observadas con apoyo estable</span><strong>{{ numero(resumen.apoyoPorcentaje) }}{{ resumen.apoyoPorcentaje === null ? '' : '%' }}</strong></div>
+        <div><span>Muestras periódicas de trabajo</span><strong>{{ resumen.muestras }}</strong></div>
+      </div>
+      <p class="caption">Apoyo estable: {{ resumen.correctas }} de {{ resumen.observadas }} muestras con seguimiento. {{ resumen.sinSeguimientoApoyo }} sin seguimiento del apoyo y {{ resumen.sinSeguimientoBrazo }} sin ángulo disponible. Los porcentajes describen muestras, no duración ni recuperación.</p>
+      @if (resumen.ciclos > 1) { <p class="caption">El visor informó {{ resumen.ciclos }} ciclos de conteo en esta sesión. Se conserva el máximo de cada contador por ciclo.</p> }
+      @if (resumen.fuentes.length > 1) {
+        <label>Origen del ángulo<select [(ngModel)]="fuente" (ngModelChange)="cambiarFuente()">
+          @for (f of resumen.fuentes; track f) { <option [value]="f">{{ nombreFuente(f) }}</option> }
+        </select></label>
+      }
+      <p class="measurement-note"><strong>{{ nombreFuente(fuente) }}.</strong> La elevación corresponde al brazo; no representa directamente movimiento de la escápula.</p>
+      <div class="arm-charts">
+        @for (brazo of brazos; track brazo.nombre) {
+          <section class="arm-chart"><h3>{{ brazo.nombre }}</h3>
+            @if (brazo.puntos.length) {
+              <p>Mínima: <strong>{{ numero(brazo.minimo) }}°</strong> · Máxima: <strong>{{ numero(brazo.maximo) }}°</strong></p>
+              <svg viewBox="0 0 720 290" role="img" [attr.aria-label]="brazo.nombre + ': elevación en grados durante la sesión'">
+                <text x="12" y="16">°</text>
+                <line x1="58" y1="30" x2="680" y2="30" class="grid" /><line x1="58" y1="125" x2="680" y2="125" class="grid" /><line x1="58" y1="220" x2="680" y2="220" class="grid" />
+                <text x="50" y="35" text-anchor="end">{{ numero(brazo.grafico.maximo) }}</text><text x="50" y="130" text-anchor="end">{{ numero((brazo.grafico.minimo + brazo.grafico.maximo) / 2) }}</text><text x="50" y="225" text-anchor="end">{{ numero(brazo.grafico.minimo) }}</text>
+                @for (trazo of brazo.grafico.trazos; track $index) { <path [attr.d]="trazo" class="trace" /> }
+                @for (p of brazo.grafico.marcas; track $index) { <circle [attr.cx]="p.x" [attr.cy]="p.y" r="4" class="dot"><title>{{ numero(p.valor) }}° · {{ numero(p.segundos) }} s</title></circle> }
+                <text x="58" y="245">0 s</text><text x="680" y="245" text-anchor="end">{{ numero(brazo.grafico.duracion) }} s</text>
+                <text x="369" y="272" text-anchor="middle">Tiempo desde la primera muestra de trabajo</text>
+              </svg>
+              <p class="caption">{{ brazo.puntos.length }} muestras. La curva se interrumpe al perder seguimiento, cambiar de brazo/origen/ciclo o faltar datos por más de 3 segundos.</p>
+            } @else { <p>Sin ángulos registrados para este brazo y origen.</p> }
+          </section>
+        }
+      </div>
+      <details><summary>Ver mediciones y estado del apoyo</summary>
+        <div class="table-scroll"><table><thead><tr><th>Fecha y hora</th><th>Brazo</th><th>Elevación</th><th>Apoyo</th><th>Fase</th><th>Reps. I / D</th></tr></thead><tbody>
+          @for (m of filas; track m.id) { <tr><td>{{ fecha(m.recorded_at) }}</td><td>{{ m.arm_side === 'left' ? 'Izquierdo' : 'Derecho' }}</td><td>{{ m.arm_tracked ? numero(m.elevation_degrees) + '°' : 'Sin seguimiento' }}</td><td>{{ !m.support_tracked ? 'Sin seguimiento' : m.posture_correct ? 'Estable' : 'Fuera de condición' }}</td><td>{{ m.exercise_phase }}</td><td>{{ m.reps_left }} / {{ m.reps_right }}</td></tr> }
+        </tbody></table></div>
+        <div class="pagination"><button (click)="pagina = pagina - 1" [disabled]="pagina === 0">Anterior</button><span>Página {{ pagina + 1 }} de {{ paginas }}</span><button (click)="pagina = pagina + 1" [disabled]="pagina + 1 >= paginas">Siguiente</button></div>
+      </details>
+    } @else {
+      <p>No hay mediciones detalladas de trabajo para esta sesión. Aparecerán cuando el visor envíe el registro de estabilización.</p>
+      @if (apoyoAnterior.puntos.length) {
+        <div class="posture-summary"><div><span>Registro de apoyo disponible</span><strong>{{ apoyoAnterior.correctas }} / {{ apoyoAnterior.puntos.length }}</strong></div><p>Muestras marcadas como «Apoyo correcto» por el visor anterior. Este formato no distingue pérdida de seguimiento ni fase de trabajo y no contiene ángulos o repeticiones.</p></div>
+        <details><summary>Ver registro anterior de apoyo</summary><div class="table-scroll"><table><thead><tr><th>Fecha y hora</th><th>Apoyo informado</th></tr></thead><tbody>
+          @for (r of apoyoAnterior.puntos.slice(-100); track r.id) { <tr><td>{{ fecha(r.registradaEn) }}</td><td>{{ r.valor === 1 ? 'Correcto' : 'No confirmado' }}</td></tr> }
+        </tbody></table></div><p class="caption">Hasta las últimas 100 muestras.</p></details>
+      }
+    }
+    @if (resumen.simuladas) { <p>{{ resumen.simuladas }} muestras de simulación excluidas de los resultados.</p> }
+    @if (resumen.fueraTrabajo) { <p>{{ resumen.fueraTrabajo }} muestras de espera o descanso conservadas en el registro y excluidas del resumen de trabajo.</p> }
+    <div class="posture-summary"><div><span>Pérdidas de postura registradas</span><strong>{{ postura.cantidad === null ? 'Sin datos' : postura.cantidad }}</strong></div><p>{{ postura.aviso || 'Episodios confirmados por el protocolo VR. Las desconexiones no se cuentan como pérdidas de postura.' }}</p></div>
+    <p class="caption">{{ actualizadaEn ? 'Actualizado a las ' + actualizadaEn + '. ' : '' }}Datos vinculados a esta sesión. Pulsa Actualizar lecturas para consultar nuevas muestras.</p>
+    <aside><strong>Seguimiento descriptivo del ejercicio.</strong> El porcentaje de apoyo y los ángulos no equivalen a recuperación clínica. Para comparar sesiones, conserva el mismo brazo, origen del ángulo, colocación y calibración.</aside>
+  }
+</section>
+@if (sesionId && ejercicioId) {
+  <app-lecturas-distancia [sesionId]="sesionId" [ejercicioId]="ejercicioId"
+    [actualizacion]="revisionDistancia" titulo="Distancia del sensor ultrasónico (cm)"
+    (datosCargados)="recibirDistancia($event)" />
+}
