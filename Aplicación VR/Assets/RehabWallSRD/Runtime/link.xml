@@ -1,0 +1,6 @@
+<linker>
+  <!-- DTO y colecciones de JsonUtility para Android/IL2CPP; sin SDK adicional. -->
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="RehabWall.SRD.*" preserve="all" />
+  </assembly>
+</linker>

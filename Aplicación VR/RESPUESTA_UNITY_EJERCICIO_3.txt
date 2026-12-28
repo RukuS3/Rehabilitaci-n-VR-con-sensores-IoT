@@ -1,0 +1,130 @@
+RehabVR — Respuesta Unity para el Ejercicio 3: Elevación frontal de los dos brazos
+
+Estado: el módulo está integrado en la app principal del visor (misma escena que pared
+y cuadrupedia), compila y pasa las comprobaciones locales. Aún NO se ha probado en el
+Quest ni con una sesión real. Desde el parche v21 envía sus mediciones con
+registrar_muestras_elevacion (SQL 21).
+
+Movimiento implementado: de pie, los DOS brazos a la vez, rectos hacia adelante hasta
+la altura del hombro (90°), pulgares arriba, sin peso. Solo visor (seguimiento de manos
+del Quest). Sin Arduino, Raspberry, ultrasónico ni IMU.
+
+1. IDENTIFICACIÓN DEL EJERCICIO Y DE LA SESIÓN
+- El paciente inicia sesión en el visor y elige su sesión en el panel (sesiones
+  en_progreso de su cuenta). El visor no crea sesiones.
+- El selector elige el módulo primero por el exercise_id de esa sesión: el UUID del
+  SQL 21 se configura en Unity (RehabScaptionIntegration.ExerciseIds). Necesitamos ese
+  UUID; está vacío hasta recibirlo.
+- Mientras no esté el UUID, se elige por nombre si contiene "elevacion escapular" (el
+  nombre actual del ejercicio) o "elevacion frontal" (sin importar mayúsculas ni
+  tildes). "Rotación externa - Manguito rotador" y
+  "Estabilización escapular" NO abren este módulo; la comprobación de Unity lo verifica.
+  Un nombre desconocido abre el ejercicio de pared (el predeterminado).
+- Todo lo que se envía usa el session_id de la sesión elegida. exercise_id y
+  patient_id los deriva el servidor desde la sesión.
+
+2. VALORES QUE CALCULA (por cada brazo, izquierdo y derecho)
+- Elevación del brazo en grados (0 = colgando, 90 = horizontal).
+- Desvío de la dirección "recto al frente", en grados, y si se abre hacia el costado o
+  se cierra hacia el centro.
+- Extensión del codo como proporción del largo calibrado del brazo (1,0 = como en la
+  calibración; se exige >= 0,85).
+- Pulgar arriba: cuánto mira la palma hacia el centro del cuerpo (-1 a 1; se exige
+  >= 0,6).
+- Además: diferencia de altura entre los dos brazos, desplazamiento de la cabeza
+  (tronco quieto, metros), fase (Preview, Ready, Lifting, Lowering, Done), tiempo
+  mantenido en el objetivo y repeticiones totales (los dos brazos juntos cuentan una).
+- No hay "lado" activo: los dos brazos trabajan a la vez y cada uno tiene sus valores.
+
+3. MEDIDO, ESTIMADO O NO DISPONIBLE
+- Medido (seguimiento de manos): posición y orientación de cada palma; posición y
+  orientación de la cabeza.
+- Estimado: la posición del hombro (a partir de la cabeza y la calibración), y por lo
+  tanto el ángulo de elevación y la dirección; la extensión del codo (distancia
+  palma-hombro, no un ángulo del codo). El pulgar se infiere de la orientación de la
+  palma, no de las articulaciones del pulgar.
+- No disponible: ángulo real del codo, escápula, posición real del hombro.
+- Sin seguimiento de una mano, su ángulo, dirección, codo y pulgar quedan como
+  desconocidos (vacíos/null), nunca 0 ni "correcto". Con una mano sin seguimiento la
+  repetición no avanza ni se marca error.
+
+4. CALIBRACIÓN
+- Al empezar, el paciente extiende los dos brazos al frente a la altura de los hombros
+  y se queda quieto 1,5 s (las palmas se pueden mover a lo más 4 cm).
+- Se fija: el frente (dirección de la mirada en el plano horizontal), la altura de los
+  hombros respecto de la cabeza, el ancho de hombros (separación de las palmas) y el
+  largo de cada brazo. La referencia espacial es el espacio de seguimiento del Quest
+  (no usa paredes ni el suelo).
+- La posición de la cabeza en reposo (brazos abajo) es la referencia del tronco quieto.
+
+5. REPETICIÓN, PAUSAS Y FIN
+- Empieza cuando un brazo pasa de 55°. Cuenta cuando los dos brazos están a 90° ± 12°,
+  rectos al frente (± 20°), con codos estirados y pulgares arriba, durante 1 s seguido.
+  Luego se deben bajar por debajo de 45° para la siguiente. 10 repeticiones por defecto.
+- Si el tronco compensa (cabeza > 5 cm) o los brazos se desparejan (> 15°), el tiempo
+  mantenido se detiene y hay aviso sonoro.
+- Pérdida de seguimiento: con una mano perdida el mantenimiento se congela (no avanza
+  ni se reinicia); con las dos perdidas vuelve a Ready. No se cuenta como error.
+- Termina al completar las repeticiones: queda completado (ya no se ofrece repetir con
+  pellizco), envía al instante los datos pendientes y muestra "¡Ejercicio completado!"
+  o "Serie N de M completada". Si la sesión se cierra o cancela en SRD, el módulo
+  muestra el resultado y deja de medir.
+- El indicador de ritmo muestra repeticiones (por ejemplo 3/10), no la cuenta atrás.
+
+6. PROTOCOLO Y PULSO VR
+- Participa en el protocolo y pulso existentes sin adaptarlos, igual que pared y
+  cuadrupedia: postura correcta/pérdida de postura en el pulso, ritmo de series y
+  descanso. El registro 1 Hz y el logro puntual de sensor_readings no se usan aquí:
+  sus mediciones van por su propio registro (ver abajo).
+- Este ejercicio NO usa sensores de SRD: al elegir la sesión el visor no busca
+  "Postura correcta VR" ni crea sensores, y no escribe en sensor_readings.
+- No usa los RPC de Raspberry ni envía centímetros.
+
+ACTUALIZACIÓN: PARCHE v21 INTEGRADO
+- SRDScaptionLogger, ScaptionFrame y la versión v21 de RehabScaptionExercise están en
+  el proyecto. El logger va en el mismo objeto que SRDPostureSender, conectado al
+  ejercicio 3; la comprobación de Unity lo verifica. armSource vacío, useSrdSensors =
+  false, armDirectionAngle = 90, umbrales sin cambios.
+- Usa preparar_elevacion_vr y registrar_muestras_elevacion con el token del paciente;
+  sin service_role.
+
+LO QUE NECESITAMOS FUERA DEL VISOR
+El visor ya está listo para los tres ejercicios. Esto depende de Supabase, la
+Raspberry y la configuración en SRD.
+
+Ejercicio 3 (elevación)
+- Confirmar que el SQL 21 está instalado en Supabase.
+- Confirmar cuál es el ejercicio 3: "Elevación frontal de brazo" (desactivado, solo
+  VR, sin sensores) o "Elevación Escapular" (activo, la "V" con mancuernas). Enviar el
+  UUID que devuelve el SQL 21; mientras tanto el visor lo elige por el nombre (abre el
+  ejercicio 3 con cualquiera de los dos), y avisar si el nombre vuelve a cambiar.
+- Fin de la serie: hoy el servidor la cierra por tiempo. Al terminar las repeticiones
+  el visor sigue enviando "listo" para que el reloj termine la serie y cierre la
+  sesión (ese tramo final no genera muestras). Si se quiere cerrar al completar las
+  repeticiones, hace falta un RPC que el visor pueda llamar (por ejemplo
+  completar_elevacion_vr); hoy no existe ninguno.
+- Descanso: lo marca el servidor según la sesión. Si el ejercicio 3 no lleva
+  descanso, crear la sesión con descanso 0.
+
+Ejercicio 2 (estabilización escapular / cuadrupedia)
+- Raspberry: con una sesión del ejercicio 2, reportar el ultrasónico con el UUID del
+  sensor "Ultrasónico - Estabilización escapular" de ese ejercicio, no con el del
+  ejercicio 1 (c9aba380-..., que el visor ve como de otro ejercicio). Es el mismo
+  sensor físico, pero en SRD son dos filas distintas. El visor busca solo el sensor
+  en cm del ejercicio de la sesión, cada vez que se elige una sesión.
+- Supabase: instalar el RPC sensor_presence_status(p_session_id, p_sensor_id), que
+  devuelve {session_id, sensor_id, ready}.
+- Servidor: no esperar una lectura del ultrasónico para dar capture_allowed. El visor
+  publica el permiso (p_ready) solo con el ultrasónico presente; si el servidor además
+  espera la lectura, el visor y la Raspberry se esperan mutuamente.
+- SRD: el ejercicio 2 necesita "Postura correcta VR" (unidad estado, rango 1-1). Al
+  ultrasónico ponerle rango 0-200 cm. Máximo 3 sensores: confirmar que la Raspberry no
+  escribe en el sensor que se reemplace ("Control escapular").
+- SQL 15 instalado para el registro detallado (registrar_muestras_estabilizacion).
+
+Ejercicio 1 (pared): no requiere cambios.
+
+Pruebas pendientes en el Quest: que el selector abra este módulo con la sesión del
+ejercicio nuevo, que la pared/cuadrupedia no lo abran, que los datos queden en esa
+sesión, y que el seguimiento de manos funcione con los brazos arriba. En el ejercicio
+2: que con la Raspberry encendida el visor pase de "ESPERANDO EL SENSOR" a la serie.

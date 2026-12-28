@@ -1,0 +1,12 @@
+{
+    "scenes": [
+        {
+            "path": "Assets/Scenes/SampleScene.unity",
+            "enabled": false
+        },
+        {
+            "path": "Assets/MR_Test.unity",
+            "enabled": true
+        }
+    ]
+}

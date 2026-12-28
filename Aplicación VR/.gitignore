@@ -1,0 +1,60 @@
+# ---- Unity ----
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Artefactos de importacion y cache
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-build.properties
+
+# ---- Proyectos de IDE generados por Unity ----
+.vs/
+.vscode/
+.idea/
+ExportedObj/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.booproj
+*.svd
+*.pidb
+*.opendb
+*.VC.db
+
+# ---- Sistema operativo ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Especifico de este proyecto ----
+.utmp/
+*.apk
+*.aab
+
+# Nunca versionar credenciales. La clave publicable del asset SI va al repo
+# porque es publica y el proyecto no arranca sin ella; una secret key no.
+*.env
+!*.env.example
+
+# Copia de los fuentes para revisar o enviar; se regenera cuando haga falta.
+_CodigoFuente/
+
+# Los genera el paquete de Performance Testing al guardar y vienen vacios.
+# Importa donde caen: Assets/Resources entra ENTERO en cada build, asi que
+# si no se ignoran se cuelan en todas las APK.
+Assets/Resources/PerformanceTestRun*.json
+Assets/Resources/PerformanceTestRun*.json.meta

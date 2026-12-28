@@ -1,0 +1,3 @@
+# Unity: no convertir finales de linea. Evita que git reescriba
+# los .unity, .prefab y .meta y Unity los marque como modificados.
+* -text
